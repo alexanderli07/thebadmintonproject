@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TBP Winter Clash</title>
-<meta name="description" content="The Badminton Project Winter Clash: a junior badminton tournament for U13 to U19 at BNM Badminton, Etobicoke, December 19 and 20, 2026. Cash prizes and medals for the top 3.">
+<meta name="description" content="The Badminton Project Winter Clash: a junior badminton tournament for U13 to U19 at BNM (Badminton Near Me), Etobicoke, December 19 and 20, 2026. Cash prizes and medals for the top 3.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,7 +47,7 @@ a{color:inherit}
 .top nav a{text-decoration:none;color:#C9D3CC}
 .top nav a:hover{color:var(--gold)}
 .top .btn{min-height:40px;padding:0 18px;font-size:15px}
-@media(max-width:860px){.top nav{display:none}.top .btn{margin-left:auto}}
+@media(max-width:860px){.top nav{display:none}.top .btn{display:none}}
 
 /* hero */
 .hero{background:radial-gradient(120% 90% at 75% 10%,#0F4A37 0%,var(--g900) 55%,var(--g950) 100%);color:var(--ivory);position:relative;overflow:hidden}
@@ -66,7 +66,7 @@ a{color:inherit}
 .flake{animation:fall linear infinite}
 @keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(560px)}}
 @media(prefers-reduced-motion:reduce){.flake{animation:none}html{scroll-behavior:auto}}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:460px;width:100%;margin:-10px auto -30px}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:340px;width:100%;margin:0 auto 4px}}
 
 /* events */
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -91,12 +91,12 @@ a{color:inherit}
 .step.p1{order:2;padding-block:44px;background:linear-gradient(180deg,rgba(201,166,73,.2),rgba(201,166,73,.05));border-color:var(--gold)}
 .step.p2{order:1}.step.p3{order:3}
 .note{font-size:15px;color:#AEBBB3;margin-top:20px}
-@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}.step.p1{order:0;padding-block:30px}.step.p2{order:1}.step.p3{order:2}}
+@media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr);gap:10px}.step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:14px}.step .medal{width:52px;height:52px;margin:0;grid-row:span 2}.step ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0;font-size:15px}.step.p1{order:0;padding-block:16px}.step.p2{order:1}.step.p3{order:2}}
 
 /* experience */
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:32px}
 .perk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-.perk svg{width:44px;height:44px;margin-bottom:12px}
+.perk svg{width:52px;height:52px;margin-bottom:12px;display:block}
 .perk h3{font-size:24px;margin-bottom:6px}
 .perk p{color:var(--soft);font-size:16px}
 
@@ -112,7 +112,12 @@ a{color:inherit}
 @media(max-width:640px){.sched{grid-template-columns:minmax(0,1fr)}}
 
 /* fees */
-.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:32px;max-width:820px}
+.feegrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:32px}
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dates{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--panel)}
+.dates h3{margin-bottom:10px}
+.dates .tl li{grid-template-columns:5.8em minmax(0,1fr)}
+@media(max-width:820px){.feegrid{grid-template-columns:minmax(0,1fr)}}
 .fee{border-radius:16px;padding:26px;background:var(--g800);color:var(--ivory)}
 .fee .amt{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,7vw,72px);font-weight:600;line-height:1;color:var(--gold);white-space:nowrap}
 .fee .was{font-size:16px;color:#C9D3CC;margin-top:8px}
@@ -142,11 +147,13 @@ a{color:inherit}
 .plogo img{max-height:52px;max-width:160px;object-fit:contain}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:32px}
 .scard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:4px}
-.slogo{height:88px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;margin-bottom:12px;padding:12px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:#155C43;text-align:center;line-height:1.1}
+.slogo{display:none}
+.slogo.has{height:88px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;margin-bottom:12px;padding:12px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:#155C43;text-align:center;line-height:1.1}
 .slogo img{max-height:64px;max-width:100%;object-fit:contain}
 .scard b{font-weight:600}
 .scard span{font-size:15px;color:var(--soft)}
-footer{background:var(--g950);color:#C9D3CC;padding:36px max(5vw,16px) 110px;font-size:15px}
+footer{background:var(--g950);color:#C9D3CC;padding:36px max(5vw,16px);font-size:15px}
+@media(max-width:860px){footer{padding-bottom:110px}}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
 footer a{color:var(--ivory)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:12px;align-items:center;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--g950);border-top:1px solid rgba(201,166,73,.35);color:var(--ivory)}
@@ -181,7 +188,7 @@ footer a{color:var(--ivory)}
       <p class="pitch">Two days of real tournament badminton for juniors: group stage, playoffs, cash prizes and medals.</p>
       <div class="facts">
         <div><b>When</b><span>Dec 19–20, 2026</span></div>
-        <div><b>Where</b><span>BNM Badminton, Etobicoke</span></div>
+        <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
         <div><b>Entry</b><span>From $75 + HST</span></div>
         <div><b>Prizes</b><span>Over $10,000 in prizes</span></div>
       </div>
@@ -209,8 +216,7 @@ footer a{color:var(--ivory)}
         <rect x="104" y="346" width="392" height="7" rx="2" fill="#F7F3EA"/>
         <rect x="100" y="346" width="6" height="64" fill="#C9A649"/><rect x="494" y="346" width="6" height="64" fill="#C9A649"/>
         <path d="M60 260 Q230 -20 418 150" fill="none" stroke="#BFE3F0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
-        <g transform="translate(440 168) rotate(52) scale(1.25)">
-          <ellipse cx="0" cy="78" rx="40" ry="8" fill="rgba(0,0,0,.18)"/>
+        <g transform="translate(462 178) rotate(-45) scale(1.15)">
           <path d="M-20 22 L-64 -74 Q0 -90 64 -74 L20 22 Z" fill="url(#sk)"/>
           <path d="M0 22 L0 -82 Q32 -82 64 -74 L20 22 Z" fill="rgba(4,27,20,.12)"/>
           <g stroke="#B9AF97" stroke-width="1.6"><path d="M-14 22 L-44 -78M-6 22 L-15 -82M6 22 L15 -82M14 22 L44 -78"/></g>
@@ -228,7 +234,7 @@ footer a{color:var(--ivory)}
 <section class="band" id="events">
   <div class="wrap grid2">
     <div>
-      <h2>Eight age groups, two events each</h2>
+      <h2>Four age groups, singles and doubles</h2>
       <p class="lede">Boys and girls play in separate draws. Enter singles, doubles, or both.</p>
       <ul class="rules">
         <li>Group stage in groups of 3, then playoffs. Every player gets multiple matches.</li>
@@ -265,7 +271,7 @@ footer a{color:var(--ivory)}
     <h2>A real tournament weekend</h2>
     <p class="lede">We want every player to leave wanting to come back.</p>
     <div class="perks">
-      <div class="perk"><svg viewBox="0 0 44 44"><rect x="8" y="16" width="28" height="22" rx="3" fill="#155C43"/><path d="M15 16v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#C9A649" stroke-width="3"/><path d="M18 26h8" stroke="#C9A649" stroke-width="3"/></svg><h3>Welcome bag</h3><p>Every player gets a welcome bag at check-in, with something special inside.</p></div>
+      <div class="perk"><svg viewBox="0 0 44 44"><rect x="8" y="16" width="28" height="22" rx="3" fill="#155C43"/><path d="M15 16v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#C9A649" stroke-width="3"/><path d="M18 26h8" stroke="#C9A649" stroke-width="3"/></svg><h3>Welcome bag</h3><p>Every player gets a welcome bag at check-in with their tournament shirt and juice coupons.</p></div>
       <div class="perk"><div class="plogo" data-logo="kane">Mr. Kane</div><h3>Fresh sugarcane juice</h3><p>Free juice coupons from Mr. Kane in every welcome bag, served fresh on site.</p></div>
       <div class="perk"><div class="plogo" data-logo="thrive">Thrive Physio</div><h3>Sports physio</h3><p>Physio support from Thrive Physio Sports Performance.</p></div>
       <div class="perk"><svg viewBox="0 0 44 44"><path d="M15 8h14l-3 20h-8z" fill="#F7F3EA" stroke="#155C43" stroke-width="2"/><path d="M18 28h8v4a4 4 0 0 1-8 0z" fill="#C9A649"/></svg><h3>Shuttles provided</h3><p>Match shuttles are supplied for every match. Just bring your racket.</p></div>
@@ -290,11 +296,16 @@ footer a{color:var(--ivory)}
 <section class="band" id="fees" style="padding-top:0">
   <div class="wrap">
     <h2>Entry fees</h2>
+    <div class="feegrid">
+    <div>
     <div class="fees">
       <div class="fee"><h3>First event</h3><div class="amt" id="f1">$75</div><p class="was">+ HST · early bird until Nov 29, then <span id="f1r">$85</span> + HST</p></div>
       <div class="fee"><h3>Second event</h3><div class="amt" id="f2">$40</div><p class="was">+ HST · already in singles? Use code CLASH2 on your doubles entry</p></div>
     </div>
     <p class="example" id="feeex">Singles and doubles together: $115 + HST at early bird pricing. Register by Friday, Dec 4 to guarantee your shirt size. Registration closes Sunday, Dec 13 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
+    </div>
+    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Nov 29</time><span>Early bird pricing ends</span></li><li><time>Dec 4</time><span>Register by today to guarantee your shirt size</span></li><li><time>Dec 13</time><span>Registration closes at 11:59pm</span></li><li><time>Dec 16</time><span>Groups published</span></li><li><time>Dec 19–20</time><span>Tournament weekend</span></li></ol></div>
+    </div>
   </div>
 </section>
 
@@ -303,7 +314,7 @@ footer a{color:var(--ivory)}
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Who can enter?</summary><p>Juniors in the U13, U15, U17 and U19 age groups with under 1,500 Badminton Ontario ranking points.</p></details>
-      <details><summary>What do players need to bring to check-in?</summary><p>Photo ID showing date of birth. Players without ID at check-in are disqualified, so please don't forget it. Bring your racket, court shoes and water.</p></details>
+      <details><summary>What do players need to bring to check-in?</summary><p>Photo ID or a copy of a birth certificate. Players without ID at check-in are disqualified, so please don't forget it. Bring your racket, court shoes and water.</p></details>
       <details><summary>When do we get our match times?</summary><p>Groups are published Dec 16, and every player gets a personalized match schedule by email before the tournament.</p></details>
       <details><summary>How many matches will my child play?</summary><p>Every event starts with a group stage in groups of 3, so every player gets multiple matches before the playoffs.</p></details>
       <details><summary>How do I enter doubles?</summary><p>Both partners register and pay separately for the same doubles event, and each enters the other's name. If you're also in singles, use code CLASH2 on your doubles entry.</p></details>
@@ -311,7 +322,7 @@ footer a{color:var(--ivory)}
       <details><summary>What if a draw is full?</summary><p>Each singles draw is capped at 12 players and each doubles draw at 6 pairs. After that, new entries join the waitlist.</p></details>
       <details><summary>What is the refund policy?</summary><p>If TBP cancels your event and can't combine it with another, you get a full refund. Otherwise entries are non-refundable.</p></details>
       <details><summary>Can we leave between matches?</summary><p>Yes. Between the group stage and playoffs you can take a break and come back. Check your match times so you're back on time.</p></details>
-      <details><summary>Where is it?</summary><p>BNM Badminton, 1783 Albion Rd, Etobicoke, ON.</p></details>
+      <details><summary>Where is it?</summary><p>BNM (Badminton Near Me), 1783 Albion Rd, Etobicoke, ON.</p></details>
       <details><summary>Who do I contact with questions?</summary><p>Call (365) 440-7794 or email thebadmintonproject@gmail.com.</p></details>
     </div>
   </div>
@@ -348,7 +359,7 @@ footer a{color:var(--ivory)}
 
 <footer>
   <div class="wrap">
-    <div><b style="color:var(--ivory)">The Badminton Project Winter Clash</b><br>Dec 19–20, 2026 · BNM Badminton, 1783 Albion Rd, Etobicoke</div>
+    <div><b style="color:var(--ivory)">The Badminton Project Winter Clash</b><br>Dec 19–20, 2026 · BNM (Badminton Near Me), 1783 Albion Rd, Etobicoke</div>
     <div>(365) 440-7794<br>thebadmintonproject@gmail.com<br><a href="../">thebadmintonproject.com</a></div>
   </div>
 </footer>
@@ -364,7 +375,7 @@ footer a{color:var(--ivory)}
   const LOGOS = {arora: "", thrive: "", scholars: "", kane: "", feather: ""};
   for (const el of document.querySelectorAll('[data-logo]')) {
     const src = LOGOS[el.dataset.logo];
-    if (src) { const img = new Image(); img.src = src; img.alt = el.textContent.trim() + ' logo'; el.replaceChildren(img); }
+    if (src) { const img = new Image(); img.src = src; img.alt = el.textContent.trim() + ' logo'; el.replaceChildren(img); el.classList.add('has'); }
   }
 
   if (REGISTER_URL) {
