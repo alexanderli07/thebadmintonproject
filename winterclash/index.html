@@ -91,6 +91,14 @@ a{color:inherit}
 .step.p1{order:2;padding-block:44px;background:linear-gradient(180deg,rgba(201,166,73,.2),rgba(201,166,73,.05));border-color:var(--gold)}
 .step.p2{order:1}.step.p3{order:3}
 .note{font-size:15px;color:#AEBBB3;margin-top:20px}
+.bd-title{color:var(--ivory);margin:44px 0 14px}
+.breakdown{width:100%;border-collapse:collapse;color:#DDE6E0}
+.breakdown td{padding:14px 0;border-top:1px solid rgba(201,166,73,.3);vertical-align:top}
+.breakdown td:first-child b{display:block;color:var(--ivory)}
+.breakdown td:first-child span{display:block;font-size:15px;color:#AEBBB3;margin-top:2px;padding-right:16px}
+.breakdown td:last-child{text-align:right;white-space:nowrap;font-weight:700;color:var(--gold)}
+.breakdown tfoot td{border-top:2px solid var(--gold);font-size:18px}
+.breakdown tfoot td:first-child b{color:var(--gold)}
 @media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr);gap:10px}.step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:14px}.step .medal{width:52px;height:52px;margin:0;grid-row:span 2}.step ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0;font-size:15px}.step.p1{order:0;padding-block:16px}.step.p2{order:1}.step.p3{order:2}}
 
 /* experience */
@@ -190,7 +198,7 @@ footer a{color:var(--ivory)}
         <div><b>When</b><span>Dec 19–20, 2026</span></div>
         <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
         <div><b>Entry</b><span>From $75 + HST</span></div>
-        <div><b>Prizes</b><span>$12,000+ in prizes</span></div>
+        <div><b>Prizes</b><span>$12,180+ in prizes</span></div>
       </div>
       <div class="cta">
         <a class="btn solid js-reg" href="#register">Register now</a>
@@ -255,14 +263,24 @@ footer a{color:var(--ivory)}
 
 <section class="band green" id="prizes">
   <div class="wrap">
-    <h2>$12,000+ in prizes</h2>
-    <p class="lede">In every event, the top 3 take home cash prizes, a medal and exclusive TBP rewards.</p>
+    <h2>$12,180+ in prizes</h2>
+    <p class="lede">Every draw pays out $350 in cash, plus medals, a month of TBP training for every champion, raffle prizes and private lessons with Team Canada&rsquo;s BR Sankeerth.</p>
     <div class="podium">
-      <div class="step p2"><svg class="medal" style="color:#C8CDD0"><use href="#medal"/></svg><h3>2nd place</h3><ul><li>Cash prize</li><li>Silver medal</li><li>TBP rewards</li></ul></div>
-      <div class="step p1"><svg class="medal" style="color:#C9A649"><use href="#medal"/></svg><h3>Champion</h3><ul><li>Cash prize</li><li>Gold medal</li><li>TBP rewards</li></ul></div>
-      <div class="step p3"><svg class="medal" style="color:#B87445"><use href="#medal"/></svg><h3>3rd place</h3><ul><li>Cash prize</li><li>Bronze medal</li><li>TBP rewards</li></ul></div>
+      <div class="step p2"><svg class="medal" style="color:#C8CDD0"><use href="#medal"/></svg><h3>2nd place</h3><ul><li>$100 cash</li><li>Silver medal</li></ul></div>
+      <div class="step p1"><svg class="medal" style="color:#C9A649"><use href="#medal"/></svg><h3>Champion</h3><ul><li>$200 cash</li><li>Gold medal</li><li>1 month of weekly TBP classes</li></ul></div>
+      <div class="step p3"><svg class="medal" style="color:#B87445"><use href="#medal"/></svg><h3>3rd place</h3><ul><li>$50 cash</li><li>Bronze medal</li></ul></div>
     </div>
     <p class="note">3rd place is decided by a 3rd/4th place match.</p>
+    <h3 class="bd-title">Prize breakdown</h3>
+    <table class="breakdown">
+      <tbody>
+        <tr><td><b>Cash prizes</b><span>$200 / $100 / $50 for the top 3 in all 16 draws</span></td><td>$5,600</td></tr>
+        <tr><td><b>Champion training</b><span>A month of weekly TBP classes ($173 value) for every champion. Doubles champions each get their own.</span></td><td>$4,160</td></tr>
+        <tr><td><b>Raffle</b><span>2 raffle winners each get 4 months of weekly TBP classes ($693 value)</span></td><td>$1,387</td></tr>
+        <tr><td><b>Private lessons with BR Sankeerth</b><span>8 private lessons ($130 each) with Team Canada&rsquo;s BR Sankeerth: career-high World No. 73 and 3&times; National Champion</span></td><td>$1,040</td></tr>
+      </tbody>
+      <tfoot><tr><td><b>Total</b></td><td>$12,187</td></tr></tfoot>
+    </table>
   </div>
 </section>
 
