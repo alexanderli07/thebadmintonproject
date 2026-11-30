@@ -93,6 +93,32 @@ a{color:inherit}
 .note{font-size:15px;color:#AEBBB3;margin-top:20px}
 @media(max-width:640px){.podium{grid-template-columns:minmax(0,1fr);gap:10px}.step{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:14px}.step .medal{width:52px;height:52px;margin:0;grid-row:span 2}.step ul{display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 0;font-size:15px}.step.p1{order:0;padding-block:16px}.step.p2{order:1}.step.p3{order:2}}
 
+
+/* prize + age */
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin:0}
+.amt2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(76px,15vw,184px);line-height:.95;color:var(--gold);letter-spacing:-.02em;white-space:nowrap}
+.in{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(34px,5vw,60px);line-height:1;color:var(--ivory)}
+.prize .lede{font-size:19px;margin-top:18px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:34px}
+.pc{border:1px solid rgba(201,166,73,.35);border-radius:16px;padding:20px;background:rgba(255,255,255,.04)}
+.pc .medal{width:44px;height:44px;display:block;margin-bottom:10px}
+.pc .num{display:flex;align-items:center;height:44px;margin-bottom:10px;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;color:var(--gold);white-space:nowrap}
+.pc h3{color:var(--ivory);font-size:24px;margin-bottom:6px}
+.pc p{color:#C9D3CC;font-size:15px}
+.agegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.rules h2{font-size:clamp(44px,6vw,72px)}
+.agelead{font-size:clamp(20px,2.2vw,24px);font-weight:500;margin-top:16px;max-width:34ch}
+.agetable{border:2px solid var(--gold);border-radius:16px;background:var(--panel);padding:8px 8px 16px}
+.agetable table{width:100%;border-collapse:collapse}
+.agetable th,.agetable td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.agetable th{font-size:14px;font-weight:600;color:var(--goldink)}
+.agetable td{font-size:17px}
+.agetable td:first-child{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:28px;color:var(--goldink);white-space:nowrap}
+.agetable td:last-child{white-space:nowrap}
+.tnote{font-size:15px;color:var(--soft);padding:12px 14px 0}
+@media(max-width:820px){.agegrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.agetable th,.agetable td{padding:10px 6px}.agetable td{font-size:15px}.agetable td:first-child{font-size:24px}.agetable th{font-size:13px}}
+
 /* experience */
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:32px}
 .perk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
@@ -173,7 +199,7 @@ footer a{color:var(--ivory)}
   <div class="wrap">
     <a class="brand" href="../"><svg aria-hidden="true"><use href="#court"/></svg>The Badminton Project</a>
     <nav aria-label="Winter Clash">
-      <a href="#events">Events</a><a href="#prizes">Prizes</a><a href="#schedule">Schedule</a><a href="#fees">Fees</a><a href="#faq">FAQ</a><a href="#sponsors">Sponsors</a>
+      <a href="#prizes">Prizes</a><a href="#age">Age rule</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#fees">Fees</a><a href="#faq">FAQ</a><a href="#sponsors">Sponsors</a>
     </nav>
     <a class="btn solid js-reg" href="#register">Register</a>
   </div>
@@ -190,7 +216,7 @@ footer a{color:var(--ivory)}
         <div><b>When</b><span>Dec 19–20, 2026</span></div>
         <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
         <div><b>Entry</b><span>From $75 + HST</span></div>
-        <div><b>Prizes</b><span>$5,000 in prizes</span></div>
+        <div><b>Prizes</b><span>$12,180+ in prizes</span></div>
       </div>
       <div class="cta">
         <a class="btn solid js-reg" href="#register">Register now</a>
@@ -216,17 +242,45 @@ footer a{color:var(--ivory)}
         <rect x="104" y="346" width="392" height="7" rx="2" fill="#F7F3EA"/>
         <rect x="100" y="346" width="6" height="64" fill="#C9A649"/><rect x="494" y="346" width="6" height="64" fill="#C9A649"/>
         <path d="M60 260 Q230 -20 418 150" fill="none" stroke="#BFE3F0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round" opacity=".8"/>
-        <g transform="translate(462 178) rotate(-45) scale(1.15)">
-          <path d="M-20 22 L-64 -74 Q0 -90 64 -74 L20 22 Z" fill="url(#sk)"/>
-          <path d="M0 22 L0 -82 Q32 -82 64 -74 L20 22 Z" fill="rgba(4,27,20,.12)"/>
-          <g stroke="#B9AF97" stroke-width="1.6"><path d="M-14 22 L-44 -78M-6 22 L-15 -82M6 22 L15 -82M14 22 L44 -78"/></g>
-          <path d="M-56 -56 Q0 -66 56 -56" fill="none" stroke="#C9A649" stroke-width="2.4"/>
-          <rect x="-22" y="18" width="44" height="9" rx="2" fill="#C9A649"/>
-          <path d="M-22 27 Q-22 58 0 58 Q22 58 22 27 Z" fill="url(#ck)"/>
-          <path d="M-14 31 Q-14 48 -2 52" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-        </g>
+        <g id="shuttle" transform="translate(462 182) rotate(-45) scale(1.12)"></g>
         <g id="snow" fill="#F7F3EA"></g>
       </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band green prize" id="prizes">
+  <div class="wrap">
+    <p class="big"><span class="amt2">$12,180+</span><span class="in">in prizes</span></p>
+    <p class="lede">Cash, medals, TBP classes and a private lesson with coach BR Sankeerth, spread across every draw.</p>
+    <div class="pgrid">
+      <div class="pc"><svg class="medal" style="color:#C9A649"><use href="#medal"/></svg><h3>Cash prizes</h3><p>For the top 3 in every draw, singles and doubles, in every age group.</p></div>
+      <div class="pc"><svg class="medal" style="color:#C8CDD0"><use href="#medal"/></svg><h3>Medals</h3><p>Gold, silver and bronze for every podium. 3rd place is decided by a 3rd/4th place match.</p></div>
+      <div class="pc"><span class="num">1 month</span><h3>TBP classes</h3><p>Every draw winner gets a month of weekly TBP classes. In doubles, both partners get their own month.</p></div>
+      <div class="pc"><span class="num">1 on 1</span><h3>Lesson with BR Sankeerth</h3><p>Every singles champion gets a private lesson with TBP coach BR Sankeerth.</p></div>
+      <div class="pc"><span class="num">2 &times; 4 months</span><h3>Raffle</h3><p>Every player who enters gets a raffle ticket. Two winners each get 4 months of weekly TBP classes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band rules" id="age">
+  <div class="wrap agegrid">
+    <div>
+      <h2>Play your real age</h2>
+      <p class="agelead">Not 13 yet? You play U13. At the Winter Clash, your age on the first day of the tournament decides your group, not the year you were born.</p>
+      <p class="lede">Most junior tournaments group players by birth year. That means a player who is still 12 can be pushed up to U15 just because of when their birthday falls, and kids born early in the year are often bigger and more developed than kids born late in the same year. We want every age group to be a fair fight, so we go by actual age.</p>
+    </div>
+    <div class="agetable">
+      <table>
+        <thead><tr><th>Group</th><th>Age on Dec 19, 2026</th><th>Born on or after</th></tr></thead>
+        <tbody>
+          <tr><td>U13</td><td>12 or younger</td><td>Dec 20, 2013</td></tr>
+          <tr><td>U15</td><td>14 or younger</td><td>Dec 20, 2011</td></tr>
+          <tr><td>U17</td><td>16 or younger</td><td>Dec 20, 2009</td></tr>
+          <tr><td>U19</td><td>18 or younger</td><td>Dec 20, 2007</td></tr>
+        </tbody>
+      </table>
+      <p class="tnote">Example: a player born Feb 2, 2014 is 12 on Dec 19, so they play U13. Players can always enter an older group if they want. Bring ID showing date of birth to check-in.</p>
     </div>
   </div>
 </section>
@@ -239,7 +293,7 @@ footer a{color:var(--ivory)}
       <ul class="rules">
         <li>Group stage in groups of 3, then playoffs. Every player gets multiple matches.</li>
         <li>All matches are best of 3 games to 15.</li>
-        <li>Open to juniors with under 1,500 Badminton Ontario ranking points.</li>
+        <li>Open to juniors with under 1,050 Badminton Ontario ranking points.</li>
         <li>Up to 2 events per player: one singles and one doubles.</li>
         <li>TBP has final say on all draws and formats.</li>
       </ul>
@@ -250,19 +304,6 @@ footer a{color:var(--ivory)}
         <tbody id="drawrows"></tbody>
       </table>
     </div>
-  </div>
-</section>
-
-<section class="band green" id="prizes">
-  <div class="wrap">
-    <h2>$5,000 in prizes</h2>
-    <p class="lede">In every event, the top 3 take home cash prizes, a medal and exclusive TBP rewards.</p>
-    <div class="podium">
-      <div class="step p2"><svg class="medal" style="color:#C8CDD0"><use href="#medal"/></svg><h3>2nd place</h3><ul><li>Cash prize</li><li>Silver medal</li><li>TBP rewards</li></ul></div>
-      <div class="step p1"><svg class="medal" style="color:#C9A649"><use href="#medal"/></svg><h3>Champion</h3><ul><li>Cash prize</li><li>Gold medal</li><li>TBP rewards</li></ul></div>
-      <div class="step p3"><svg class="medal" style="color:#B87445"><use href="#medal"/></svg><h3>3rd place</h3><ul><li>Cash prize</li><li>Bronze medal</li><li>TBP rewards</li></ul></div>
-    </div>
-    <p class="note">3rd place is decided by a 3rd/4th place match.</p>
   </div>
 </section>
 
@@ -313,7 +354,7 @@ footer a{color:var(--ivory)}
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
-      <details><summary>Who can enter?</summary><p>Juniors in the U13, U15, U17 and U19 age groups with under 1,500 Badminton Ontario ranking points.</p></details>
+      <details><summary>Who can enter?</summary><p>Juniors with under 1,050 Badminton Ontario ranking points. Your age group is based on your age on Dec 19, 2026: if you're not 13 yet, you play U13, and so on.</p></details>
       <details><summary>What do players need to bring to check-in?</summary><p>Photo ID or a copy of a birth certificate. Players without ID at check-in are disqualified, so please don't forget it. Bring your racket, court shoes and water.</p></details>
       <details><summary>When do we get our match times?</summary><p>Groups are published Dec 16, and every player gets a personalized match schedule by email before the tournament.</p></details>
       <details><summary>How many matches will my child play?</summary><p>Every event starts with a group stage in groups of 3, so every player gets multiple matches before the playoffs.</p></details>
@@ -385,6 +426,27 @@ footer a{color:var(--ivory)}
   document.getElementById('f1r').textContent = '$' + FEES.firstRegular;
   document.getElementById('f2').textContent = '$' + FEES.second;
   document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST at early bird pricing. Register by Friday, Dec 4 for early bird pricing and a guaranteed shirt size. Registration closes Sunday, Dec 13 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
+
+
+  const sh = document.getElementById('shuttle');
+  if (sh) {
+    let g = '<ellipse cx="0" cy="-84" rx="60" ry="11" fill="#E4DED0"/>';
+    const fs = [];
+    for (let k = 0; k < 9; k++) { const a = (-80 + k * 20) * Math.PI / 180; fs.push({a: a, c: Math.cos(a)}); }
+    fs.sort((p, q) => p.c - q.c);
+    for (const f of fs) {
+      const xb = 19 * Math.sin(f.a), xt = 60 * Math.sin(f.a), yt = -84 + 10 * f.c, w = 4 + 8 * f.c;
+      const sv = Math.round(236 + 18 * f.c);
+      g += '<path d="M' + (xb - 1.6).toFixed(1) + ' 20 L' + (xt - w).toFixed(1) + ' ' + (yt + 6).toFixed(1) + ' Q' + xt.toFixed(1) + ' ' + (yt - 9).toFixed(1) + ' ' + (xt + w).toFixed(1) + ' ' + (yt + 6).toFixed(1) + ' L' + (xb + 1.6).toFixed(1) + ' 20 Z" fill="rgb(' + sv + ',' + (sv - 3) + ',' + (sv - 12) + ')" stroke="#CFC7B4" stroke-width=".8"/>';
+      g += '<path d="M' + xb.toFixed(1) + ' 20 L' + xt.toFixed(1) + ' ' + (yt - 2).toFixed(1) + '" stroke="#BDB39C" stroke-width="1.1"/>';
+    }
+    g += '<path d="M-43 -38 Q0 -28 43 -38" fill="none" stroke="#6E6656" stroke-width="1.6"/>';
+    g += '<path d="M-33 -6 Q0 2 33 -6" fill="none" stroke="#6E6656" stroke-width="1.6"/>';
+    g += '<rect x="-21" y="16" width="42" height="12" rx="2" fill="#F4F1EA"/><rect x="-21" y="20" width="42" height="4" fill="#155C43"/>';
+    g += '<path d="M-21 28 Q-21 60 0 60 Q21 60 21 28 Z" fill="url(#ck)"/>';
+    g += '<path d="M-13 32 Q-13 49 -2 54" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
+    sh.innerHTML = g;
+  }
 
   const ages = ['U13', 'U15', 'U17', 'U19'];
   document.getElementById('drawrows').innerHTML = ages.map(a =>
