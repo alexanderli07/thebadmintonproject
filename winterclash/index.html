@@ -366,12 +366,12 @@ footer a{color:var(--ivory)}
     <div class="feegrid">
     <div>
     <div class="fees">
-      <div class="fee"><h3>First event</h3><div class="amt" id="f1">$75</div><p class="was">+ HST · early bird until Dec 4, then <span id="f1r">$85</span> + HST</p></div>
+      <div class="fee"><h3>First event</h3><div class="amt" id="f1">$75</div><p class="was">+ HST · early bird until Dec 11, then <span id="f1r">$85</span> + HST</p></div>
       <div class="fee"><h3>Second event</h3><div class="amt" id="f2">$40</div><p class="was">+ HST · already in singles? Use code CLASH2 on your doubles entry</p></div>
     </div>
-    <p class="example" id="feeex">Singles and doubles together: $115 + HST at early bird pricing. Register by Friday, Dec 4 for early bird pricing and a guaranteed shirt size. Registration closes Sunday, Dec 13 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
+    <p class="example" id="feeex">Singles and doubles together: $115 + HST at early bird pricing. Early bird pricing runs until Friday, Dec 11. Register by today, Friday, Dec 4, to guarantee your shirt size. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
     </div>
-    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Last day for early bird pricing and a guaranteed shirt size</span></li><li><time>Dec 13</time><span>Registration closes at 11:59pm</span></li><li><time>Dec 16</time><span>Groups published</span></li><li><time>Dec 19–20</time><span>Tournament weekend</span></li></ol></div>
+    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Last day to guarantee your shirt size</span></li><li><time>Dec 11</time><span>Early bird pricing ends</span></li><li><time>Dec 15</time><span>Registration closes at 11:59pm</span></li><li><time>Dec 16</time><span>Groups published</span></li><li><time>Dec 19–20</time><span>Tournament weekend</span></li></ol></div>
     </div>
   </div>
 </section>
@@ -398,7 +398,7 @@ footer a{color:var(--ivory)}
 <section class="band green reg" id="register">
   <div class="wrap">
     <h2>Claim your spot</h2>
-    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick events, sign the waiver and pay in one form. Register by Friday, Dec 4 for early bird pricing and a guaranteed shirt size.</p>
+    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick events, sign the waiver and pay in one form. Early bird pricing runs until Friday, Dec 11. Register by Friday, Dec 4 to guarantee your shirt size.</p>
     <div class="steps">
       <div><b>1. Pick events</b>Age group, singles and/or doubles</div>
       <div><b>2. Player details</b>Name, date of birth, shirt size, doubles partner</div>
@@ -451,7 +451,7 @@ footer a{color:var(--ivory)}
   document.getElementById('f1').textContent = '$' + FEES.first;
   document.getElementById('f1r').textContent = '$' + FEES.firstRegular;
   document.getElementById('f2').textContent = '$' + FEES.second;
-  document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST at early bird pricing. Register by Friday, Dec 4 for early bird pricing and a guaranteed shirt size. Registration closes Sunday, Dec 13 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
+  document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST at early bird pricing. Early bird pricing runs until Friday, Dec 11. Register by today, Friday, Dec 4, to guarantee your shirt size. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
 
 
   const sh = document.getElementById('shuttle');
