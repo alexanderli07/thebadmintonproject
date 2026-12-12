@@ -232,7 +232,7 @@ footer a{color:var(--ivory)}
       <div class="facts">
         <div><b>When</b><span>Dec 19–20, 2026</span></div>
         <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
-        <div><b>Entry</b><span>From $75 + HST</span></div>
+        <div><b>Entry</b><span>From $85 + HST</span></div>
         <div><b>Prizes</b><span>$12,180+ in prizes</span></div>
       </div>
       <div class="cta">
@@ -366,12 +366,12 @@ footer a{color:var(--ivory)}
     <div class="feegrid">
     <div>
     <div class="fees">
-      <div class="fee"><h3>First event</h3><div class="amt" id="f1">$75</div><p class="was">+ HST · early bird until Dec 11, then <span id="f1r">$85</span> + HST</p></div>
+      <div class="fee"><h3>First event</h3><div class="amt" id="f1">$85</div><p class="was">+ HST</p></div>
       <div class="fee"><h3>Second event</h3><div class="amt" id="f2">$40</div><p class="was">+ HST · already in singles? Use code CLASH2 on your doubles entry</p></div>
     </div>
-    <p class="example" id="feeex">Singles and doubles together: $115 + HST at early bird pricing. Early bird pricing runs until Friday, Dec 11. Register by today, Friday, Dec 4, to guarantee your shirt size. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
+    <p class="example" id="feeex">Singles and doubles together: $125 + HST. Shirt sizes were guaranteed for entries received by Dec 4; we'll do our best to match sizes for later entries. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
     </div>
-    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Last day to guarantee your shirt size</span></li><li><time>Dec 11</time><span>Early bird pricing ends</span></li><li><time>Dec 15</time><span>Registration closes at 11:59pm</span></li><li><time>Dec 16</time><span>Groups published</span></li><li><time>Dec 19–20</time><span>Tournament weekend</span></li></ol></div>
+    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Shirt-size guarantee ended</span></li><li><time>Dec 15</time><span>Registration closes at 11:59pm</span></li><li><time>Dec 16</time><span>Groups published</span></li><li><time>Dec 19–20</time><span>Tournament weekend</span></li></ol></div>
     </div>
   </div>
 </section>
@@ -385,7 +385,7 @@ footer a{color:var(--ivory)}
       <details><summary>When do we get our match times?</summary><p>Groups are published Dec 16, and every player gets a personalized match schedule by email before the tournament.</p></details>
       <details><summary>How many matches will my child play?</summary><p>Every event starts with a group stage in groups of 3, so every player gets multiple matches before the playoffs.</p></details>
       <details><summary>How do I enter doubles?</summary><p>Both partners register and pay separately for the same doubles event, and each enters the other's name. If you're also in singles, use code CLASH2 on your doubles entry.</p></details>
-      <details><summary>Is there a deadline for shirt sizes?</summary><p>Yes. Register by Friday, Dec 4 to guarantee your size. Every player gets a tournament shirt, and we order them 15 days before the tournament, so for entries after Dec 4 we can't guarantee the size you pick.</p></details>
+      <details><summary>Is there a deadline for shirt sizes?</summary><p>Every player gets a tournament shirt. Sizes were guaranteed for entries received by Dec 4, when shirts were ordered. For later entries we'll do our best to match the size you pick.</p></details>
       <details><summary>What if a draw is full?</summary><p>Each singles draw is capped at 12 players and each doubles draw at 6 pairs. After that, new entries join the waitlist.</p></details>
       <details><summary>What is the refund policy?</summary><p>If TBP cancels your event and can't combine it with another, you get a full refund. Otherwise entries are non-refundable.</p></details>
       <details><summary>Can we leave between matches?</summary><p>Yes. Between the group stage and playoffs you can take a break and come back. Check your match times so you're back on time.</p></details>
@@ -398,7 +398,7 @@ footer a{color:var(--ivory)}
 <section class="band green reg" id="register">
   <div class="wrap">
     <h2>Claim your spot</h2>
-    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick events, sign the waiver and pay in one form. Early bird pricing runs until Friday, Dec 11. Register by Friday, Dec 4 to guarantee your shirt size.</p>
+    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick events, sign the waiver and pay in one form. Registration closes Tuesday, Dec 15 at 11:59pm.</p>
     <div class="steps">
       <div><b>1. Pick events</b>Age group, singles and/or doubles</div>
       <div><b>2. Player details</b>Name, date of birth, shirt size, doubles partner</div>
@@ -431,13 +431,13 @@ footer a{color:var(--ivory)}
   </div>
 </footer>
 
-<div class="bar"><p><b>Winter Clash</b><br>Dec 19–20 · from $75 + HST</p><a class="btn solid js-reg" href="#register">Register</a></div>
+<div class="bar"><p><b>Winter Clash</b><br>Dec 19–20 · from $85 + HST</p><a class="btn solid js-reg" href="#register">Register</a></div>
 
 <script>
 {
   /* EDIT HERE: paste the Feather registration link between the quotes, and adjust fees */
   const REGISTER_URL = "https://www.getfeather.ai/e/thebadmintonproject-bnm/winter-clash";
-  const FEES = {first: 75, firstRegular: 85, second: 40};
+  const FEES = {first: 85, second: 40};
   /* Sponsor logos: paste a data: URI (or image path once on the TBP site) for each */
   const LOGOS = {arora: "", thrive: "", scholars: "", kane: "", feather: ""};
   for (const el of document.querySelectorAll('[data-logo]')) {
@@ -449,9 +449,8 @@ footer a{color:var(--ivory)}
     for (const a of document.querySelectorAll('.js-reg')) { a.href = REGISTER_URL; a.target = '_blank'; a.rel = 'noopener'; }
   }
   document.getElementById('f1').textContent = '$' + FEES.first;
-  document.getElementById('f1r').textContent = '$' + FEES.firstRegular;
   document.getElementById('f2').textContent = '$' + FEES.second;
-  document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST at early bird pricing. Early bird pricing runs until Friday, Dec 11. Register by today, Friday, Dec 4, to guarantee your shirt size. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
+  document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST. Shirt sizes were guaranteed for entries received by Dec 4; we\'ll do our best to match sizes for later entries. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
 
 
   const sh = document.getElementById('shuttle');
