@@ -232,7 +232,7 @@ footer a{color:var(--ivory)}
       <div class="facts">
         <div><b>When</b><span>Jan 30–31, 2027</span></div>
         <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
-        <div><b>Entry</b><span>From $85 + HST</span></div>
+        <div><b>Entry</b><span>$115 + HST</span></div>
         <div><b>Prizes</b><span>$12,180+ in prizes</span></div>
       </div>
       <div class="cta">
@@ -366,12 +366,12 @@ footer a{color:var(--ivory)}
     <div class="feegrid">
     <div>
     <div class="fees">
-      <div class="fee"><h3>First event</h3><div class="amt" id="f1">$85</div><p class="was">+ HST</p></div>
-      <div class="fee"><h3>Second event</h3><div class="amt" id="f2">$40</div><p class="was">+ HST · already in singles? Use code CLASH2 on your doubles entry</p></div>
+      <div class="fee"><h3>Early bird</h3><div class="amt" id="f1">$115</div><p class="was">+ HST · singles and doubles</p></div>
+      <div class="fee"><h3>Regular</h3><div class="amt" id="f2">$125</div><p class="was">+ HST · singles and doubles</p></div>
     </div>
-    <p class="example" id="feeex">Singles and doubles together: $125 + HST. Shirt sizes were guaranteed for entries received by Dec 4; we'll do our best to match sizes for later entries. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.</p>
+    <p class="example" id="feeex">One entry covers singles and doubles, and doubles is optional. Registration for the new dates is reopening soon. Payment and the waiver are handled in the registration form.</p>
     </div>
-    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Shirt-size guarantee ended</span></li><li><time>Dec 15</time><span>Registration closes at 11:59pm</span></li><li><time>Before Jan 30</time><span>Groups published</span></li><li><time>Jan 30–31</time><span>Tournament weekend</span></li></ol></div>
+    <div class="dates"><h3>Key dates</h3><ol class="tl"><li><time>Dec 4</time><span>Shirt-size guarantee ended</span></li><li><time>Soon</time><span>Registration reopens for the new dates</span></li><li><time>Before Jan 30</time><span>Groups published</span></li><li><time>Jan 30–31</time><span>Tournament weekend</span></li></ol></div>
     </div>
   </div>
 </section>
@@ -384,7 +384,7 @@ footer a{color:var(--ivory)}
       <details><summary>What do players need to bring to check-in?</summary><p>Photo ID or a copy of a birth certificate. Players without ID at check-in are disqualified, so please don't forget it. Bring your racket, court shoes and water.</p></details>
       <details><summary>When do we get our match times?</summary><p>Groups are published before the tournament, and every player gets a personalized match schedule by email before the tournament.</p></details>
       <details><summary>How many matches will my child play?</summary><p>Every event starts with a group stage in groups of 3, so every player gets multiple matches before the playoffs.</p></details>
-      <details><summary>How do I enter doubles?</summary><p>Both partners register and pay separately for the same doubles event, and each enters the other's name. If you're also in singles, use code CLASH2 on your doubles entry.</p></details>
+      <details><summary>How do I enter doubles?</summary><p>Your entry covers singles and doubles. When you register, pick "I have a partner" and enter their name, or "Find me a partner" and we'll pair you. Found a partner later? Email us. Each partner registers separately.</p></details>
       <details><summary>Is there a deadline for shirt sizes?</summary><p>Every player gets a tournament shirt. Sizes were guaranteed for entries received by Dec 4, when shirts were ordered. For later entries we'll do our best to match the size you pick.</p></details>
       <details><summary>What if a draw is full?</summary><p>Each singles draw is capped at 12 players and each doubles draw at 6 pairs. After that, new entries join the waitlist.</p></details>
       <details><summary>What is the refund policy?</summary><p>If TBP cancels your event and can't combine it with another, you get a full refund. Otherwise entries are non-refundable.</p></details>
@@ -398,9 +398,9 @@ footer a{color:var(--ivory)}
 <section class="band green reg" id="register">
   <div class="wrap">
     <h2>Claim your spot</h2>
-    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick events, sign the waiver and pay in one form. Registration closes Tuesday, Dec 15 at 11:59pm.</p>
+    <p class="lede">Spots in every draw are limited. Register in a few minutes: pick your age group, sign the waiver and pay in one form. Registration for the new dates is reopening soon.</p>
     <div class="steps">
-      <div><b>1. Pick events</b>Age group, singles and/or doubles</div>
+      <div><b>1. Pick your group</b>One entry for singles and doubles</div>
       <div><b>2. Player details</b>Name, date of birth, shirt size, doubles partner</div>
       <div><b>3. Waiver and pay</b>Secure checkout</div>
       <div><b>4. You're in</b>Confirmation email with what's next</div>
@@ -431,13 +431,13 @@ footer a{color:var(--ivory)}
   </div>
 </footer>
 
-<div class="bar"><p><b>Winter Clash</b><br>Jan 30–31 · from $85 + HST</p><a class="btn solid js-reg" href="#register">Register</a></div>
+<div class="bar"><p><b>Winter Clash</b><br>Jan 30–31 · $115 + HST</p><a class="btn solid js-reg" href="#register">Register</a></div>
 
 <script>
 {
   /* EDIT HERE: paste the Feather registration link between the quotes, and adjust fees */
   const REGISTER_URL = "https://www.getfeather.ai/e/thebadmintonproject-bnm/winter-clash";
-  const FEES = {first: 85, second: 40};
+  const FEES = {early: 115, regular: 125};
   /* Sponsor logos: paste a data: URI (or image path once on the TBP site) for each */
   const LOGOS = {arora: "", thrive: "", scholars: "", kane: "", feather: ""};
   for (const el of document.querySelectorAll('[data-logo]')) {
@@ -448,9 +448,9 @@ footer a{color:var(--ivory)}
   if (REGISTER_URL) {
     for (const a of document.querySelectorAll('.js-reg')) { a.href = REGISTER_URL; a.target = '_blank'; a.rel = 'noopener'; }
   }
-  document.getElementById('f1').textContent = '$' + FEES.first;
-  document.getElementById('f2').textContent = '$' + FEES.second;
-  document.getElementById('feeex').firstChild.textContent = 'Singles and doubles together: $' + (FEES.first + FEES.second) + ' + HST. Shirt sizes were guaranteed for entries received by Dec 4; we\'ll do our best to match sizes for later entries. Registration closes Tuesday, Dec 15 at 11:59pm, or when a draw fills. Payment and the waiver are handled in the registration form.';
+  document.getElementById('f1').textContent = '$' + FEES.early;
+  document.getElementById('f2').textContent = '$' + FEES.regular;
+  document.getElementById('feeex').firstChild.textContent = 'One entry covers singles and doubles, and doubles is optional. Registration for the new dates is reopening soon. Payment and the waiver are handled in the registration form.';
 
 
   const sh = document.getElementById('shuttle');
