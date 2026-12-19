@@ -2524,3 +2524,37 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 /* Ask-a-question form on signup.html (HighLevel embed) */
 .ask-form { max-width: 640px; margin: 3rem auto 0; }
 .ask-form iframe { width: 100%; min-height: 860px; border: none; border-radius: 4px; background: #fff; }
+
+/* ---------- Visitor flow: two ways in, then a location ----------
+   Home hero and every program end with the same pair: Book a Trial / Buy Classes.
+   Both land on signup.html, which lists each location with its Feather links. */
+.hero-more {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font: 500 0.7rem/1 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.75);
+  border-bottom: 1px solid rgba(201, 166, 73, 0.5);
+  padding-bottom: 0.35rem;
+  text-decoration: none;
+}
+.hero-more:hover { color: var(--ivory); border-color: var(--ivory); }
+.btn--quiet { color: var(--ink-soft); border-color: transparent; text-decoration: underline; text-underline-offset: 0.35em; }
+.btn--quiet:hover { color: var(--green-800); }
+.prog--dark .btn--quiet, .prog--elite .btn--quiet { color: rgba(247, 243, 234, 0.85); }
+.prog--dark .btn--quiet:hover, .prog--elite .btn--quiet:hover { color: var(--ivory); }
+.prog__cta { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; }
+.section--green .btn--ghost { margin-left: 0.6rem; }
+
+.book-choice--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
+@media (max-width: 980px) { .book-choice--three { grid-template-columns: 1fr; max-width: 560px; } }
+.book-card__actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.book-card .book-card__actions .btn { align-self: auto; }
+.book-card__soon { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+.book-card.is-closest { border-color: var(--gold-ink); }
+.book-card.is-closest .book-card__eyebrow::after { content: " \00B7  Closest to you"; }
+.book-card [data-go].is-primary { background: var(--green-800); color: var(--ivory); text-decoration: none; border-color: var(--green-800); }
+.near-btn { margin-top: 1.6rem; }
+.near-status { min-height: 1.2em; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.venues--three { max-width: 1080px; }

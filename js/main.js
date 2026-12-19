@@ -1058,3 +1058,47 @@
      whose reveal code never ran: i.e. a permanently blank page. */
   window.__tbp = true;
 })();
+
+/* ---------- Location picker (signup.html) ----------
+   ?go=trial or ?go=buy (from the home hero and the program pages) changes the
+   heading and fills in that button on every card. "Find my closest location"
+   asks the browser for the visitor's position and moves the nearest card first.
+   Nothing is sent anywhere: the distance is worked out on the visitor's device. */
+(function () {
+  var list = document.querySelector('[data-venues]');
+  if (!list) return;
+  var go = new URLSearchParams(location.search).get('go');
+  var title = document.querySelector('[data-go-title]');
+  var lede = document.querySelector('[data-go-lede]');
+  if (go === 'trial' || go === 'buy') {
+    if (title) title.innerHTML = go === 'trial' ? 'Book a <em>trial.</em>' : 'Buy <em>classes.</em>';
+    if (lede) lede.textContent = 'First, pick the location closest to you.';
+    list.querySelectorAll('[data-go="' + go + '"]').forEach(function (a) { a.classList.add('is-primary'); });
+  }
+  var btn = document.querySelector('[data-near]');
+  var status = document.querySelector('[data-near-status]');
+  if (!btn || !('geolocation' in navigator)) return;
+  btn.hidden = false;
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
+    var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2);
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  btn.addEventListener('click', function () {
+    status.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = pos.coords.latitude, lng = pos.coords.longitude;
+      var cards = Array.prototype.slice.call(list.children);
+      cards.forEach(function (c) {
+        c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng));
+        c.classList.remove('is-closest');
+      });
+      cards.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
+      cards.forEach(function (c) { list.appendChild(c); });
+      cards[0].classList.add('is-closest');
+      status.textContent = cards[0].querySelector('h3').textContent + ' is closest to you.';
+    }, function () {
+      status.textContent = 'We could not get your location. Pick the one nearest you below.';
+    }, { timeout: 10000, maximumAge: 600000 });
+  });
+})();
