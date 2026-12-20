@@ -2643,3 +2643,9 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .post-facts dd { margin: 0; font-size: 1rem; color: var(--green-800); font-weight: 500; }
 .post-btn { margin-top: 0.4rem; }
 @media (max-width: 560px) { .post-facts { grid-template-columns: 1fr; gap: 0.8rem; } }
+
+/* Real coach photos (replace the placeholder tiles) */
+.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; object-position: 50% 25%; }
+.coach .coach-photo { aspect-ratio: 4 / 5; }
+.who-portrait .coach-photo { aspect-ratio: 1 / 1; }
+.person-photo .coach-photo { aspect-ratio: 4 / 5; }
