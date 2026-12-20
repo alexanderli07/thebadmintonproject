@@ -2558,3 +2558,9 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 .near-btn { margin-top: 1.6rem; }
 .near-status { min-height: 1.2em; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
 .venues--three { max-width: 1080px; }
+
+/* Program photo slots. Each placeholder names the shot it is waiting for
+   (see SHOTS.md). Swap the .ph-media tile for an <img> when the photo arrives. */
+.prog__media { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.prog__media .ph-media, .prog__media img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; }
+.ph-media--shot span small { display: block; margin-top: 0.4rem; font-size: 0.85em; opacity: 0.75; letter-spacing: 0.12em; }
