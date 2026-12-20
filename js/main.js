@@ -1071,8 +1071,8 @@
   var title = document.querySelector('[data-go-title]');
   var lede = document.querySelector('[data-go-lede]');
   if (go === 'trial' || go === 'buy') {
-    if (title) title.innerHTML = go === 'trial' ? 'Book a <em>trial.</em>' : 'Buy <em>classes.</em>';
-    if (lede) lede.textContent = 'First, pick the location closest to you.';
+    if (title) title.innerHTML = go === 'trial' ? 'Get a trial <em>class.</em>' : 'Buy <em>classes.</em>';
+    if (lede) lede.textContent = 'Which location suits you? Pick the closest one.';
     list.querySelectorAll('[data-go="' + go + '"]').forEach(function (a) { a.classList.add('is-primary'); });
   }
   var btn = document.querySelector('[data-near]');
