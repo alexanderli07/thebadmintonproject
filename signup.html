@@ -187,7 +187,7 @@
               <a class="btn btn--quiet" data-go="buy" href="https://www.getfeather.ai/s/thebadmintonproject-bnm" target="_blank" rel="noopener">Buy Classes<span class="sr-only"> at BNM (opens in a new tab)</span></a>
             </div>
           </li>
-          <li class="book-card reveal" style="--d:.1s" id="agility" data-lat="43.7315" data-lng="-79.7624">
+          <li class="book-card reveal" style="--d:.1s" id="agility" data-online="1" data-lat="43.7315" data-lng="-79.7624">
             <p class="book-card__eyebrow">Brampton</p>
             <h3>Agility Sports</h3>
             <p class="book-card__addr">Brampton, Ontario</p>
@@ -195,11 +195,13 @@
               <li>Trial class, adult or child (60 min)</li>
               <li>Kids, adult and elite memberships</li>
             </ul>
-            <!-- PENDING: Agility's Feather links. -->
+            <!-- Agility: trial booking is live in Feather. Buying stays off until the
+                 Agility classes are ready (all products set to private in Feather).
+                 When they are, swap the text link for getfeather.ai/s/thebadmintonproject-agility. -->
             <div class="book-card__actions">
-              <a class="btn btn--green" href="sms:+18556476875">Text us to book</a>
+              <a class="btn btn--green" data-go="trial" href="https://www.getfeather.ai/book/thebadmintonproject-agility" target="_blank" rel="noopener">Get a Trial Class<span class="sr-only"> at Agility (opens in a new tab)</span></a>
+              <a class="btn btn--quiet" href="sms:+18556476875">Text us to buy classes</a>
             </div>
-            <p class="book-card__soon">Online booking opens soon.</p>
           </li>
           <li class="book-card reveal" style="--d:.2s" id="mississauga" data-lat="43.5890" data-lng="-79.6441">
             <p class="book-card__eyebrow">Mississauga</p>
