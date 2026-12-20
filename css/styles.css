@@ -2659,3 +2659,20 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .moment-card__year { margin: 0; font: 500 0.7rem/1 var(--font-sans); letter-spacing: 0.24em; color: var(--gold); }
 .moment-card__title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 500; line-height: 1.1; color: var(--ivory); }
 .moment-card__text { margin: 0; font-size: 0.88rem; line-height: 1.5; color: rgba(247, 243, 234, 0.8); }
+
+/* ---------- Spacing fixes (Dec 20, 2026) ----------
+   Small-caps labels were running into each other wherever a narrow card held
+   several columns. Columns now drop to their own lines before they get too
+   narrow, labels track a little tighter, and multi-line text gets room. */
+.btn { line-height: 1.35; text-align: center; }
+@media (max-width: 560px) { .btn { letter-spacing: 0.14em; padding: 1rem 1.6rem; } }
+.posts { grid-template-columns: minmax(0, 1fr); }
+.posts--latest { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.post-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.1rem 1.8rem; }
+.post--card .post-facts { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.post-facts dt { letter-spacing: 0.14em; line-height: 1.45; }
+.post-facts dd { line-height: 1.45; }
+.stat-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.stat-cap { letter-spacing: 0.1em; }
+.spec-row dt, .road-learn span, .moment-card__year, .post-date, .where-no { line-height: 1.45; }
+dt, dd, .stat-cap, .overline, .btn { overflow-wrap: break-word; }
