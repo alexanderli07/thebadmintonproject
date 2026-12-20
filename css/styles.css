@@ -2687,3 +2687,11 @@ html, body { overflow-x: clip; }
 .book-card .btn--quiet { padding-inline: 0.2rem; }
 /* Phone menu: solid background so the page doesn't show through behind the links */
 .mobile-menu { background: #041b14; }
+/* Signup: the "which program fits" enquiry form */
+.ask-form { scroll-margin-top: 110px; }
+.ask-form__lede { margin: 1rem auto 0; max-width: 46ch; color: var(--ink-soft); }
+.ask-form iframe { min-height: 640px; }
+.ask-form__alt { margin-top: 1.6rem; text-align: center; }
+.ask-form__alt p { margin: 0 0 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
+.ask-form__btns { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+.ask-form__btns .btn--ghost { color: var(--green-800); border-color: var(--green-800); background: transparent; }
