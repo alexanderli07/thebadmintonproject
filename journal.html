@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=53">
+  <link rel="stylesheet" href="css/styles.css?v=73">
 </head>
 <body id="top">
 
@@ -56,8 +56,8 @@
           <div class="nav-submenu">
             <a href="programs.html#beginner-intermediate">Beginner &amp; Intermediate</a>
             <a href="programs.html#advanced">Advanced</a>
-            <a href="programs.html#high-performance">High Performance Team</a>
-            <a href="programs.html#national">National Team Elite</a>
+            <a href="programs.html#high-performance">High Performance</a>
+            <a href="programs.html#national">Elite</a>
             <a href="programs.html#adult-training">Adult Training</a>
             <a href="programs.html#where-we-train">Where We Train</a>
           </div>
@@ -95,8 +95,8 @@
         <div class="mobile-submenu">
           <a href="programs.html#beginner-intermediate">Beginner &amp; Intermediate</a>
           <a href="programs.html#advanced">Advanced</a>
-          <a href="programs.html#high-performance">High Performance Team</a>
-          <a href="programs.html#national">National Team Elite</a>
+          <a href="programs.html#high-performance">High Performance</a>
+          <a href="programs.html#national">Elite</a>
           <a href="programs.html#adult-training">Adult Training</a>
           <a href="programs.html#where-we-train">Where We Train</a>
         </div>
@@ -124,7 +124,6 @@
     <!-- ==================== PAGE HERO ==================== -->
     <section class="page-hero">
       <div class="page-media" aria-hidden="true">
-        <img class="page-photo" src="assets/backdrops/journal.jpg" alt="">
       </div>
       <div class="page-court" aria-hidden="true">
         <svg viewBox="0 0 536 244" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -145,32 +144,16 @@
       <div class="container">
         <p class="overline">Journal</p>
         <h1><span class="line"><span class="line-inner">Notes from</span></span><span class="line"><span class="line-inner"><em>the Project.</em></span></span></h1>
-        <p class="page-lede">Announcements, tournament recaps and updates from around the court. The Journal is warming up, and the first posts are coming soon.</p>
+        <p class="page-lede">How we competed, the events we run, and what is new at the Project.</p>
       </div>
     </section>
 
-    <!-- ==================== POSTS ==================== -->
-    <!-- No posts yet, so the page says so plainly rather than showing empty
-         cards. To publish the first one, drop this <div class="empty-state">
-         for a <div class="posts"> holding one article per post:
-
-         <div class="posts">
-           <article class="post reveal">
-             <p class="post-date">12 September 2026</p>
-             <h3>Post title</h3>
-             <p>Two or three lines introducing the story.</p>
-             <a class="post-more" href="journal/post-name.html">Read more</a>
-           </article>
-         </div>
-    -->
+    <!-- ==================== POSTS ====================
+         Posts live in js/posts.js (newest first). Add one there and it shows
+         here and in "From the Project" on the home page. -->
     <section class="section section--ivory" id="posts">
       <div class="container">
-        <div class="empty-state reveal">
-          <svg class="empty-state__mark" aria-hidden="true"><use href="#icon-court"/></svg>
-          <h2>The first post is on <em>its way.</em></h2>
-          <p>Announcements, tournament recaps and training notes from the coaches will be posted here.</p>
-          <a class="card-link" href="signup.html">Book a trial session</a>
-        </div>
+        <div class="posts" data-posts></div>
       </div>
     </section>
 
@@ -209,6 +192,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=31"></script>
+  <script src="js/posts.js?v=4"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

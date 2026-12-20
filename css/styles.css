@@ -2524,3 +2524,194 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 /* Ask-a-question form on signup.html (HighLevel embed) */
 .ask-form { max-width: 640px; margin: 3rem auto 0; }
 .ask-form iframe { width: 100%; min-height: 860px; border: none; border-radius: 4px; background: #fff; }
+
+/* ---------- Visitor flow: two ways in, then a location ----------
+   Home hero and every program end with the same pair: Book a Trial / Buy Classes.
+   Both land on signup.html, which lists each location with its Feather links. */
+.hero-more {
+  display: inline-block;
+  margin-top: 1.6rem;
+  font: 500 0.7rem/1 var(--font-sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(247, 243, 234, 0.75);
+  border-bottom: 1px solid rgba(201, 166, 73, 0.5);
+  padding-bottom: 0.35rem;
+  text-decoration: none;
+}
+.hero-more:hover { color: var(--ivory); border-color: var(--ivory); }
+.btn--quiet { color: var(--ink-soft); border-color: transparent; text-decoration: underline; text-underline-offset: 0.35em; }
+.btn--quiet:hover { color: var(--green-800); }
+.prog--dark .btn--quiet, .prog--elite .btn--quiet { color: rgba(247, 243, 234, 0.85); }
+.prog--dark .btn--quiet:hover, .prog--elite .btn--quiet:hover { color: var(--ivory); }
+.prog__cta { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; align-items: center; }
+.section--green .btn--ghost { margin-left: 0.6rem; }
+
+.book-choice--three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; }
+@media (max-width: 980px) { .book-choice--three { grid-template-columns: 1fr; max-width: 560px; } }
+.book-card__actions { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+.book-card .book-card__actions .btn { align-self: auto; }
+.book-card__soon { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--ink-soft); font-style: italic; }
+.book-card.is-closest { border-color: var(--gold-ink); }
+.book-card.is-closest .book-card__eyebrow::after { content: " \00B7  Closest to you"; }
+.book-card [data-go].is-primary { background: var(--green-800); color: var(--ivory); text-decoration: none; border-color: var(--green-800); }
+.near-btn { margin-top: 1.6rem; }
+.near-status { min-height: 1.2em; margin: 0.8rem 0 0; font-size: 0.85rem; color: var(--ink-soft); }
+.venues--three { max-width: 1080px; }
+
+/* Program photo slots. Each placeholder names the shot it is waiting for
+   (see SHOTS.md). Swap the .ph-media tile for an <img> when the photo arrives. */
+.prog__media { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.prog__media .ph-media, .prog__media img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; }
+.ph-media--shot span small { display: block; margin-top: 0.4rem; font-size: 0.85em; opacity: 0.75; letter-spacing: 0.12em; }
+
+/* ---------- Home: cinema layout (Dec 2026) ----------
+   The home page opens on footage alone: brand, one line, nothing to click.
+   Each panel fills the screen and the page settles on it as you scroll.
+   The only ask comes last, in the full-screen Join panel. */
+html.snap { scroll-snap-type: y proximity; }
+html.snap .hero, html.snap .panel { scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { html.snap { scroll-snap-type: none; } }
+.hero--cinema .hero-media.has-video .hero-video { opacity: 0.9; filter: saturate(0.85) brightness(0.62) contrast(1.05); }
+.hero--cinema .hero-media.has-video::after { background: linear-gradient(180deg, rgba(4, 27, 20, 0.15) 0%, rgba(4, 27, 20, 0.05) 45%, rgba(4, 27, 20, 0.75) 100%); }
+.hero--cinema .hero-court { opacity: 0.35; }
+.hero--cinema .hero-tagline { letter-spacing: 0.32em; }
+.shot-tag {
+  position: absolute; left: 1.4rem; bottom: 1.4rem; z-index: 3; margin: 0;
+  padding: 0.45rem 0.7rem; background: rgba(4, 27, 20, 0.7); border: 1px dashed rgba(201, 166, 73, 0.7);
+  font: 500 0.62rem/1.3 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+}
+.panel--join {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--green-800), var(--green-950));
+  color: var(--ivory);
+}
+.panel--join .overline { color: var(--gold); }
+.join-title { font-size: clamp(3rem, 9vw, 6.4rem); font-weight: 500; line-height: 1; color: var(--ivory); margin: 0.6rem 0 0; }
+.join-sub { margin: 1.4rem 0 0; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
+.panel--join .btn--ghost { background: transparent; color: var(--ivory); border-color: rgba(247, 243, 234, 0.5); }
+
+/* Home tells the story, programs.html sells: no booking buttons on the home page
+   body. Where we play panel, then the program roadmap with what each teaches. */
+.road-learn { margin: 0.9rem 0 1rem; font-size: 0.9rem; line-height: 1.55; }
+.road-learn span { display: block; margin-bottom: 0.25rem; font: 500 0.62rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); }
+.panel--where {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 35%, var(--green-800), var(--green-950)); color: var(--ivory);
+}
+.panel--where .overline { color: var(--gold); }
+.where-title { font-size: clamp(3rem, 9vw, 6.4rem); font-weight: 500; line-height: 1; color: var(--ivory); margin: 0.6rem 0 0; }
+.where-list { list-style: none; padding: 0; margin: clamp(2.6rem, 6vw, 4.5rem) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 980px; }
+.where-list li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; border-top: 1px solid rgba(201, 166, 73, 0.4); padding-top: 1.4rem; }
+.where-no { font: 500 0.66rem/1 var(--font-sans); letter-spacing: 0.26em; color: var(--gold); }
+.where-list strong { font-family: var(--font-serif, inherit); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; }
+.where-list small { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
+@media (max-width: 720px) { .where-list { grid-template-columns: 1fr; } }
+.near-form { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin: 1.8rem auto 0; max-width: 560px; }
+.near-form input { flex: 1 1 220px; padding: 0.9rem 1rem; font: 400 1rem var(--font-sans); border: 1px solid var(--line-light); background: var(--ivory-bright); color: var(--ink); }
+.near-form input:focus { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.near-geo { margin-top: 0.8rem; background: none; border: 0; padding: 0; font: 400 0.85rem var(--font-sans); color: var(--gold-ink); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }
+
+/* Journal posts (rendered from js/posts.js) */
+.posts { display: grid; gap: clamp(1.4rem, 3vw, 2.2rem); max-width: 820px; margin: 0 auto; text-align: left; }
+.posts--latest { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 1180px; margin-top: clamp(2.4rem, 5vw, 3.6rem); }
+.post { padding: clamp(1.6rem, 3.4vw, 2.6rem); background: var(--ivory-bright); border: 1px solid var(--line-light); }
+.post-date { margin: 0 0 0.8rem; font: 500 0.66rem/1.4 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ink); }
+.post-title { margin: 0 0 1rem; color: var(--green-800); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
+.post--card .post-title { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+.post p { color: var(--ink-soft); }
+.post-more { display: inline-block; margin-top: 0.6rem; color: var(--gold-ink); text-underline-offset: 0.3em; }
+.posts-empty { text-align: center; color: var(--ink-soft); }
+.news-more { margin: 2.4rem 0 0; text-align: center; }
+.panel--news { display: flex; align-items: center; }
+
+/* Winter Clash pop-up (temporary, switches itself off after Jan 31, 2027) */
+.wc-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1.2rem; background: rgba(4, 27, 20, 0.6); opacity: 0; transition: opacity 0.3s ease; }
+.wc-pop.is-open { opacity: 1; }
+.wc-pop__card { position: relative; max-width: 460px; width: 100%; padding: clamp(1.8rem, 5vw, 2.6rem); background: var(--green-950); color: var(--ivory); border: 1px solid rgba(201, 166, 73, 0.55); text-align: center; transform: translateY(12px); transition: transform 0.3s ease; }
+.wc-pop.is-open .wc-pop__card { transform: none; }
+.wc-pop__eyebrow { margin: 0 0 0.6rem; font: 500 0.66rem/1 var(--font-sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+.wc-pop h2 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 500; line-height: 1.05; color: var(--ivory); }
+.wc-pop__when { margin: 0.8rem 0 1rem; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.wc-pop p { color: rgba(247, 243, 234, 0.82); }
+.wc-pop__actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; justify-content: center; align-items: center; margin-top: 1.6rem; }
+.wc-pop__later { background: none; border: 0; padding: 0.6rem; color: rgba(247, 243, 234, 0.75); font: 400 0.9rem var(--font-sans); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; min-height: 44px; }
+.wc-pop__x { position: absolute; top: 0.4rem; right: 0.4rem; width: 44px; height: 44px; background: none; border: 0; color: var(--ivory); font-size: 1.6rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .wc-pop, .wc-pop__card { transition: none; } }
+.post-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0; padding: 1.2rem 0; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
+.post-facts dt { font: 500 0.62rem/1.3 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 0.35rem; }
+.post-facts dd { margin: 0; font-size: 1rem; color: var(--green-800); font-weight: 500; }
+.post-btn { margin-top: 0.4rem; }
+@media (max-width: 560px) { .post-facts { grid-template-columns: 1fr; gap: 0.8rem; } }
+
+/* Real coach photos (replace the placeholder tiles) */
+.coach-photo { display: block; width: 100%; height: auto; object-fit: cover; object-position: 50% 25%; }
+.coach .coach-photo { aspect-ratio: 4 / 5; }
+.who-portrait .coach-photo { aspect-ratio: 1 / 1; }
+.person-photo .coach-photo { aspect-ratio: 4 / 5; }
+
+/* Hero clip is vertical (Eesan and Sank at Markham). Keep the players in frame
+   when a wide screen crops it. */
+.hero--cinema .hero-video { object-position: 50% 58%; }
+
+/* Career moment cards (text until a photo of the moment exists) */
+.moment-card { aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; padding: clamp(1.2rem, 3vw, 1.8rem); background: radial-gradient(ellipse at 30% 20%, var(--green-800), var(--green-950)); color: var(--ivory); border: 1px solid rgba(201, 166, 73, 0.4); text-align: left; }
+.moment-card__year { margin: 0; font: 500 0.7rem/1 var(--font-sans); letter-spacing: 0.24em; color: var(--gold); }
+.moment-card__title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 500; line-height: 1.1; color: var(--ivory); }
+.moment-card__text { margin: 0; font-size: 0.88rem; line-height: 1.5; color: rgba(247, 243, 234, 0.8); }
+
+/* ---------- Spacing fixes (Dec 20, 2026) ----------
+   Small-caps labels were running into each other wherever a narrow card held
+   several columns. Columns now drop to their own lines before they get too
+   narrow, labels track a little tighter, and multi-line text gets room. */
+.btn { line-height: 1.35; text-align: center; }
+@media (max-width: 560px) { .btn { letter-spacing: 0.14em; padding: 1rem 1.6rem; } }
+.posts { grid-template-columns: minmax(0, 1fr); }
+.posts--latest { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.post-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 1.1rem 1.8rem; }
+.post--card .post-facts { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.post-facts dt { letter-spacing: 0.14em; line-height: 1.45; }
+.post-facts dd { line-height: 1.45; }
+.stat-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
+.stat-cap { letter-spacing: 0.1em; }
+.spec-row dt, .road-learn span, .moment-card__year, .post-date, .where-no { line-height: 1.45; }
+dt, dd, .stat-cap, .overline, .btn { overflow-wrap: break-word; }
+.who-creds__k { letter-spacing: 0.14em; }
+@media (max-width: 860px) { .who-creds__v { white-space: normal; } }
+/* Stop anything from pushing the page sideways on phones */
+html, body { overflow-x: clip; }
+.brief__spec dt, .who-creds__k, .stat-cap { hyphens: manual; }
+.panel--programs .road-learn span { color: var(--gold); }
+/* Phones swipe the photo carousels, so the arrow buttons no longer sit on top of the photos */
+@media (max-width: 700px) { .car-btn { display: none; } }
+.book-card .btn--quiet { padding-inline: 0.2rem; }
+/* Phone menu: solid background so the page doesn't show through behind the links */
+.mobile-menu { background: #041b14; }
+/* Signup: the "which program fits" enquiry form */
+.ask-form { scroll-margin-top: 110px; }
+.ask-form__lede { margin: 1rem auto 0; max-width: 46ch; color: var(--ink-soft); }
+.ask-form iframe { min-height: 640px; }
+.ask-form__alt { margin-top: 1.6rem; text-align: center; }
+.ask-form__alt p { margin: 0 0 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
+.ask-form__btns { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
+.ask-form__btns .btn--ghost { color: var(--green-800); border-color: var(--green-800); background: transparent; }
+/* Enquiry form (signup.html) */
+.enquiry { margin-top: 2.2rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--ivory-bright); border: 1px solid var(--line-light); text-align: left; }
+.enquiry .field > label, .enquiry .field > legend { letter-spacing: 0.14em; }
+.enquiry select { font: 400 1rem/1.5 var(--font-sans); color: var(--ink); background: var(--ivory); border: 1px solid var(--line-light); padding: 0.85rem 1rem; width: 100%; appearance: auto; }
+.enquiry select:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.enquiry [hidden] { display: none !important; }
+.enquiry__send { margin-top: 1.6rem; }
+.enquiry .form-status { color: var(--green-800); }
+.enquiry .form-note a { color: var(--gold-ink); }
+
+/* Until real photos and clips arrive, hide empty program media slots
+   (placeholder tiles). Drop an <img> or <video> in and it shows again. */
+.prog__media:not(:has(img, video)),
+.prog__rail:not(:has(img, video)) { display: none; }
+@media (min-width: 961px) {
+  .values--four { grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .values--four { grid-template-columns: repeat(2, 1fr); }
+}

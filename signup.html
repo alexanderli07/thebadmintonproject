@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Book a Trial | The Badminton Project</title>
-  <meta name="description" content="Book a trial class with The Badminton Project at BNM Badminton (Toronto) or Agility Sports (Mississauga).">
+  <title>Book a Trial or Buy Classes | The Badminton Project</title>
+  <meta name="description" content="Book a trial or buy classes with The Badminton Project in Etobicoke (BNM Badminton), Brampton (Agility Sports) or Mississauga.">
   <meta property="og:title" content="Book a Trial | The Badminton Project">
-  <meta property="og:description" content="Book a trial class with The Badminton Project at BNM Badminton (Toronto) or Agility Sports (Mississauga).">
+  <meta property="og:description" content="Book a trial or buy classes with The Badminton Project in Etobicoke (BNM Badminton), Brampton (Agility Sports) or Mississauga.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://thebadmintonproject.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=53">
+  <link rel="stylesheet" href="css/styles.css?v=73">
 </head>
 <body id="top">
 
@@ -56,8 +56,8 @@
           <div class="nav-submenu">
             <a href="programs.html#beginner-intermediate">Beginner &amp; Intermediate</a>
             <a href="programs.html#advanced">Advanced</a>
-            <a href="programs.html#high-performance">High Performance Team</a>
-            <a href="programs.html#national">National Team Elite</a>
+            <a href="programs.html#high-performance">High Performance</a>
+            <a href="programs.html#national">Elite</a>
             <a href="programs.html#adult-training">Adult Training</a>
             <a href="programs.html#where-we-train">Where We Train</a>
           </div>
@@ -95,8 +95,8 @@
         <div class="mobile-submenu">
           <a href="programs.html#beginner-intermediate">Beginner &amp; Intermediate</a>
           <a href="programs.html#advanced">Advanced</a>
-          <a href="programs.html#high-performance">High Performance Team</a>
-          <a href="programs.html#national">National Team Elite</a>
+          <a href="programs.html#high-performance">High Performance</a>
+          <a href="programs.html#national">Elite</a>
           <a href="programs.html#adult-training">Adult Training</a>
           <a href="programs.html#where-we-train">Where We Train</a>
         </div>
@@ -124,7 +124,6 @@
     <!-- ==================== PAGE HERO ==================== -->
     <section class="page-hero page-hero--utility">
       <div class="page-media" aria-hidden="true">
-        <img class="page-photo" src="assets/backdrops/signup.jpg" alt="">
       </div>
       <div class="page-court" aria-hidden="true">
         <svg viewBox="0 0 536 244" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -144,57 +143,136 @@
       </div>
       <div class="container">
         <p class="overline">Join the Project</p>
-        <h1><span class="line"><span class="line-inner">Book a <em>trial.</em></span></span></h1>
-        <p class="page-lede">Choose the venue that suits you and book straight into the calendar.</p>
+        <h1><span class="line"><span class="line-inner" data-go-title>Choose your <em>court.</em></span></span></h1>
+        <p class="page-lede" data-go-lede>Pick the location closest to you, then book a trial or buy classes.</p>
       </div>
     </section>
 
     <!-- ==================== WHERE ==================== -->
-    <!-- Booking is handled by BurnOn; each venue has its own booking page and
-         both offer a 60-minute adult and child trial class. The links are the
-         only thing that needs maintaining here. -->
+    <!-- Each location has its own Feather account. Each card needs two links:
+         the trial booking page (getfeather.ai/book/HANDLE) and the storefront
+         (getfeather.ai/s/HANDLE). A card without links yet shows "Text us to book".
+         To switch one on, swap its pending block for the two buttons, like BNM's.
+         data-lat / data-lng are only used to put the closest location first. -->
     <section class="section section--ivory">
       <div class="container">
         <header class="section-head reveal">
-          <p class="overline">Book a Trial</p>
-          <h2>Where would you like to <em>play?</em></h2>
-          <p class="section-intro">We train at two venues. Pick the one that suits you and you will go straight to its booking calendar, where you can choose an adult or a child trial class.</p>
+          <p class="overline">Locations</p>
+          <h2>Where will you <em>play?</em></h2>
+          <p class="section-intro">Three locations across the west GTA. Choose one and you will go straight to its page, where you can book a 60-minute trial class or buy a membership.</p>
+          <!-- Closest location: worked out on the visitor's device from the first three
+               characters of their postal code (or their browser location if they choose).
+               Nothing they type is sent anywhere. -->
+          <form class="near-form" data-near-form novalidate>
+            <label class="sr-only" for="near-postal">Your postal code</label>
+            <input id="near-postal" name="postal" type="text" inputmode="text" autocomplete="postal-code" placeholder="Your postal code, e.g. L6P 2B6" maxlength="40" data-near-input>
+            <button class="btn btn--green" type="submit">Find my closest location</button>
+          </form>
+          <button class="near-geo" type="button" data-near hidden>or use my current location</button>
+          <p class="near-status" data-near-status aria-live="polite"></p>
         </header>
 
-        <ul class="book-choice">
-          <li class="book-card reveal">
-            <p class="book-card__eyebrow">Toronto</p>
+        <ul class="book-choice book-choice--three" data-venues>
+          <li class="book-card reveal" id="bnm" data-online="1" data-lat="43.7426" data-lng="-79.5868">
+            <p class="book-card__eyebrow">Etobicoke</p>
             <h3>BNM Badminton</h3>
             <p class="book-card__addr">1783 Albion Rd.</p>
             <ul class="book-card__list">
-              <li>Trial class, adult (60 min)</li>
-              <li>Trial class, child (60 min)</li>
+              <li>Trial class, adult or child (60 min)</li>
+              <li>Kids, adult and elite memberships</li>
             </ul>
-            <a class="btn btn--green" href="https://www.burnon.ai/book/pk_3HxlpQsftuv1GD3WCtIo6IF8cWH" target="_blank" rel="noopener">Book at BNM<span class="sr-only"> (opens in a new tab)</span></a>
+            <div class="book-card__actions">
+              <a class="btn btn--green" data-go="trial" href="https://www.getfeather.ai/book/thebadmintonproject-bnm" target="_blank" rel="noopener">Get a Trial Class<span class="sr-only"> at BNM (opens in a new tab)</span></a>
+              <a class="btn btn--quiet" data-go="buy" href="https://www.getfeather.ai/s/thebadmintonproject-bnm" target="_blank" rel="noopener">Buy Classes<span class="sr-only"> at BNM (opens in a new tab)</span></a>
+            </div>
           </li>
-          <li class="book-card reveal" style="--d:.1s">
-            <p class="book-card__eyebrow">Mississauga</p>
+          <li class="book-card reveal" style="--d:.1s" id="agility" data-online="1" data-lat="43.6845" data-lng="-79.7410">
+            <p class="book-card__eyebrow">Brampton</p>
             <h3>Agility Sports</h3>
-            <p class="book-card__addr">Mississauga, Ontario</p>
+            <p class="book-card__addr">Brampton, Ontario</p>
             <ul class="book-card__list">
-              <li>Trial class, adult (60 min)</li>
-              <li>Trial class, child (60 min)</li>
+              <li>Trial class, adult or child (60 min)</li>
+              <li>Kids, adult and elite memberships</li>
             </ul>
-            <a class="btn btn--green" href="https://www.burnon.ai/book/pk_3I4JTeupkvrUFYe8R28eLDluq6l" target="_blank" rel="noopener">Book at Agility<span class="sr-only"> (opens in a new tab)</span></a>
+            <!-- Agility: trial booking is live in Feather. Buying stays off until the
+                 Agility classes are ready (all products set to private in Feather).
+                 When they are, swap the text link for getfeather.ai/s/thebadmintonproject-agility. -->
+            <div class="book-card__actions">
+              <a class="btn btn--green" data-go="trial" href="https://www.getfeather.ai/book/thebadmintonproject-agility" target="_blank" rel="noopener">Get a Trial Class<span class="sr-only"> at Agility (opens in a new tab)</span></a>
+              <a class="btn btn--quiet" href="sms:+18556476875">Text us to buy classes</a>
+            </div>
+          </li>
+          <li class="book-card reveal" style="--d:.2s" id="mississauga" data-lat="43.5890" data-lng="-79.6441">
+            <p class="book-card__eyebrow">Mississauga</p>
+            <h3>Mississauga</h3>
+            <p class="book-card__addr">St. Joseph Secondary (Mondays) &middot; Iona Catholic Secondary (Wednesdays)</p>
+            <ul class="book-card__list">
+              <li>Trial class</li>
+              <li>Monthly memberships and class packs</li>
+            </ul>
+            <!-- PENDING: Mississauga's Feather links. -->
+            <div class="book-card__actions">
+              <a class="btn btn--green" href="sms:+18556476875">Text us to book</a>
+            </div>
+            <p class="book-card__soon">Online booking opens soon.</p>
           </li>
         </ul>
 
-        <p class="book-note reveal" style="--d:.18s">Not sure which one, or which program your child fits? Leave your details below, text us at <a href="sms:+18556476875">1-855-647-6875</a>, or write to <a href="mailto:thebadmintonproject@gmail.com">thebadmintonproject@gmail.com</a> and we will point you to the right court.</p>
-
-        <!-- Enquiry form: HighLevel (GoHighLevel) form "TBP - Book a Trial / Contact".
-             Submissions land in the TBP Leads pipeline. Also serves as the SMS
-             opt-in for toll-free texting verification, keep the consent checkbox. -->
-        <div class="ask-form reveal" style="--d:.24s">
+        <!-- Enquiry form. No server: on send it opens a text or an email to TBP
+             with the answers filled in, and the parent presses Send. -->
+        <div class="ask-form reveal" style="--d:.24s" id="ask">
           <header class="section-head">
-            <p class="overline">Have a question?</p>
-            <h2>Tell us about the <em>player.</em></h2>
+            <p class="overline">Not sure where to start?</p>
+            <h2>Ask us which program <em>fits.</em></h2>
+            <p class="ask-form__lede">Answer a few questions about the player and a coach will get back to you with the right program and court.</p>
           </header>
-          <iframe src="https://api.leadconnectorhq.com/widget/form/UcQVo6tQQHE4fpjUnD7g" id="inline-UcQVo6tQQHE4fpjUnD7g" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="TBP - Book a Trial / Contact" data-form-id="UcQVo6tQQHE4fpjUnD7g" title="TBP - Book a Trial / Contact" loading="lazy"></iframe>
+          <form class="enquiry" data-enquiry novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="eq-parent">Your name</label><input id="eq-parent" name="parent" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="eq-phone">Phone</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="eq-player">Player&rsquo;s name</label><input id="eq-player" name="player" type="text"></div>
+              <div class="field"><label for="eq-age">Player&rsquo;s age</label><input id="eq-age" name="age" type="number" min="3" max="99" inputmode="numeric"></div>
+              <div class="field field--full"><label for="eq-loc">Nearest location</label>
+                <select id="eq-loc" name="location">
+                  <option value="">Choose one</option>
+                  <option>BNM, Etobicoke</option>
+                  <option>Agility, Brampton</option>
+                  <option>Mississauga</option>
+                  <option>Not sure</option>
+                </select></div>
+              <fieldset class="field field--full"><legend>Has the player trained before?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="trained" value="Yes"> Yes</label>
+                  <label class="choice"><input type="radio" name="trained" value="No"> No, brand new</label>
+                </div></fieldset>
+              <div class="field field--full" data-if-trained hidden><label for="eq-club">Where? Club, school or coach</label><input id="eq-club" name="club" type="text"></div>
+              <div class="field" data-if-trained hidden><label for="eq-level">Highest level played</label>
+                <select id="eq-level" name="level">
+                  <option value="">Choose one</option>
+                  <option>Club or school only, no tournaments</option>
+                  <option>Provincial C tournaments</option>
+                  <option>Provincial B tournaments</option>
+                  <option>Provincial A tournaments</option>
+                  <option>Nationals</option>
+                  <option>International</option>
+                </select></div>
+              <div class="field" data-if-trained hidden><label for="eq-often">How often</label>
+                <select id="eq-often" name="often">
+                  <option value="">Choose one</option>
+                  <option>Less than once a week</option>
+                  <option>Once a week</option>
+                  <option>2 to 3 times a week</option>
+                  <option>4 or more times a week</option>
+                </select></div>
+              <div class="field field--full"><label for="eq-goals">Goals or anything else</label><textarea id="eq-goals" name="goals" rows="3" placeholder="For example: wants to start tournaments, or just for fun"></textarea></div>
+            </div>
+            <p class="form-status" data-enquiry-status role="status"></p>
+            <div class="ask-form__btns enquiry__send">
+              <button class="btn btn--green" type="submit" value="text">Send by text</button>
+              <button class="btn btn--ghost" type="submit" value="email">Send by email</button>
+            </div>
+            <p class="form-note">This opens your messages or email with your answers filled in, so you can check them and press Send. You can also text <a href="sms:+18556476875">1-855-647-6875</a> or email <a href="mailto:thebadmintonproject@gmail.com">thebadmintonproject@gmail.com</a>.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -223,7 +301,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=31"></script>
-  <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>

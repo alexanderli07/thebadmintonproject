@@ -951,7 +951,7 @@
 
   /* ==================== Sign-up: Supabase submission ==================== */
 
-  /* DORMANT since booking moved to BurnOn: no page ships [data-signup] any
+  /* DORMANT since booking moved to an outside booking app (now Feather): no page ships [data-signup] any
      more, so this whole block no-ops. Kept, along with the edge function and
      js/supabase-config.js, so putting the form back is a markup-only change. */
   var signupForm = document.querySelector('[data-signup]');
@@ -1057,4 +1057,239 @@
      true, and the 2.5s backstop would keep the entrance hold armed on a page
      whose reveal code never ran: i.e. a permanently blank page. */
   window.__tbp = true;
+})();
+
+/* ---------- Location picker (signup.html) ----------
+   ?go=trial or ?go=buy (from the home hero and the program pages) changes the
+   heading and fills in that button on every card. "Find my closest location"
+   asks the browser for the visitor's position and moves the nearest card first.
+   Nothing is sent anywhere: the distance is worked out on the visitor's device. */
+(function () {
+  var list = document.querySelector('[data-venues]');
+  if (!list) return;
+  var go = new URLSearchParams(location.search).get('go');
+  var title = document.querySelector('[data-go-title]');
+  var lede = document.querySelector('[data-go-lede]');
+  if (go === 'trial' || go === 'buy') {
+    if (title) title.innerHTML = go === 'trial' ? 'Get a trial <em>class.</em>' : 'Buy <em>classes.</em>';
+    if (lede) lede.textContent = 'Which location suits you? Pick the closest one.';
+    list.querySelectorAll('[data-go="' + go + '"]').forEach(function (a) { a.classList.add('is-primary'); });
+  }
+  var status = document.querySelector('[data-near-status]');
+  var cards = function () { return Array.prototype.slice.call(list.children); };
+  /* Rough centre point of each postal-code area (first three characters) in
+     and around the west GTA. The lookup measures the distance from that point
+     to each location, the same way "use my current location" does. */
+  var FSA = {
+    L6P:[43.785,-79.670], L6R:[43.755,-79.745], L6S:[43.737,-79.715], L6T:[43.715,-79.705],
+    L6V:[43.700,-79.770], L6W:[43.678,-79.735], L6X:[43.675,-79.795], L6Y:[43.660,-79.745],
+    L6Z:[43.735,-79.800], L7A:[43.715,-79.840], L7C:[43.800,-79.850], L7E:[43.875,-79.735],
+    L7K:[43.880,-79.900], L9W:[43.920,-80.100], L7G:[43.650,-79.920], L7J:[43.630,-80.040],
+    L6A:[43.855,-79.510], L4H:[43.815,-79.570], L4L:[43.785,-79.590], L4K:[43.800,-79.505],
+    L4J:[43.810,-79.450], L4T:[43.705,-79.635], L4V:[43.690,-79.625], L4W:[43.640,-79.615],
+    L4X:[43.610,-79.590], L4Y:[43.600,-79.600], L4Z:[43.615,-79.660], L5A:[43.595,-79.620],
+    L5B:[43.585,-79.640], L5C:[43.560,-79.660], L5E:[43.580,-79.560], L5G:[43.555,-79.590],
+    L5H:[43.530,-79.620], L5J:[43.510,-79.635], L5K:[43.530,-79.665], L5L:[43.540,-79.700],
+    L5M:[43.570,-79.735], L5N:[43.595,-79.760], L5P:[43.680,-79.610], L5R:[43.620,-79.690],
+    L5S:[43.650,-79.690], L5T:[43.650,-79.650], L5V:[43.595,-79.700], L5W:[43.630,-79.730],
+    L6H:[43.465,-79.690], L6J:[43.455,-79.670], L6K:[43.440,-79.690], L6L:[43.420,-79.720],
+    L6M:[43.430,-79.740], L9T:[43.515,-79.880], L9E:[43.500,-79.950], L7L:[43.380,-79.750],
+    L7M:[43.380,-79.820], L7N:[43.340,-79.800], L7P:[43.360,-79.830], L7R:[43.330,-79.800],
+    L7S:[43.320,-79.800], L7T:[43.320,-79.860],
+    M9V:[43.740,-79.590], M9W:[43.710,-79.590], M9R:[43.690,-79.555], M9C:[43.645,-79.575],
+    M9B:[43.650,-79.550], M8W:[43.600,-79.540], M8V:[43.605,-79.500], M8Z:[43.630,-79.520],
+    M9A:[43.670,-79.530], M9P:[43.700,-79.530], M9M:[43.730,-79.540], M9L:[43.760,-79.550],
+    M9N:[43.705,-79.515], M6M:[43.690,-79.480], M3N:[43.760,-79.520], M3L:[43.740,-79.510],
+    M3M:[43.730,-79.500], M3J:[43.765,-79.490], M6L:[43.715,-79.490], M6N:[43.675,-79.485]
+  };
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
+    var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2);
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  function nearest(lat, lng) {
+    var all = cards();
+    all.forEach(function (c) { c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng)); });
+    all.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
+    return all;
+  }
+  function show(order, how) {
+    var all = cards();
+    all.forEach(function (c) { c.classList.remove('is-closest'); });
+    order.forEach(function (c) { list.appendChild(c); });
+    var first = order[0];
+    first.classList.add('is-closest');
+    var name = first.querySelector('h3').textContent;
+    var msg = name + ' is closest to you' + how + '.';
+    if (!first.dataset.online) {
+      var next = order.filter(function (c) { return c.dataset.online; })[0];
+      msg += ' Online booking there opens soon, so text us, or book now at ' + next.querySelector('h3').textContent + '.';
+    }
+    status.textContent = msg;
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  var form = document.querySelector('[data-near-form]');
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = (document.querySelector('[data-near-input]').value || '').toUpperCase();
+    var m = raw.match(/[A-Z]\d[A-Z]/);
+    var fsa = m ? m[0] : '';
+    var pt = FSA[fsa] || (fsa.charAt(0) === 'M' ? [43.700, -79.420] : null);
+    if (!pt) { status.textContent = fsa ? 'We could not place ' + fsa + '. Pick the location nearest you below.' : 'Type your postal code, like L6P 2B6.'; return; }
+    show(nearest(pt[0], pt[1]), ' (' + fsa + ')');
+  });
+  var btn = document.querySelector('[data-near]');
+  if (!btn || !('geolocation' in navigator)) return;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    status.textContent = 'Finding you…';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      show(nearest(pos.coords.latitude, pos.coords.longitude), '');
+    }, function () {
+      status.textContent = 'We could not get your location. Type your postal code instead.';
+    }, { timeout: 10000, maximumAge: 600000 });
+  });
+})();
+
+/* ---------- Journal posts (js/posts.js) ----------
+   Fills every [data-posts] box. data-posts-limit shows only the newest few,
+   as short cards that link to the full post on journal.html. */
+(function () {
+  var posts = window.TBP_POSTS || [];
+  var boxes = document.querySelectorAll('[data-posts]');
+  if (!boxes.length) return;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function niceDate(s) {
+    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  boxes.forEach(function (box) {
+    var limit = parseInt(box.getAttribute('data-posts-limit'), 10);
+    var short = !!limit;
+    var list = short ? posts.slice(0, limit) : posts;
+    if (!list.length) {
+      var empty = el('p', 'posts-empty', 'The first post is on its way.');
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (post) {
+      var a = el('article', 'post' + (short ? ' post--card' : ''));
+      if (!short) a.id = post.id;
+      var meta = el('p', 'post-date');
+      meta.textContent = niceDate(post.date) + (post.tag ? ' \u00b7 ' + post.tag : '');
+      a.appendChild(meta);
+      a.appendChild(el(short ? 'h3' : 'h2', 'post-title', post.title));
+      if (short) {
+        a.appendChild(el('p', null, post.summary));
+        var more = el('a', 'post-more', 'Read more');
+        more.href = 'journal.html#' + post.id;
+        a.appendChild(more);
+      } else {
+        (post.body || [post.summary]).forEach(function (para) { a.appendChild(el('p', null, para)); });
+        if (post.facts) {
+          var dl = el('dl', 'post-facts');
+          post.facts.forEach(function (f) { var d = el('div'); d.appendChild(el('dt', null, f[0])); d.appendChild(el('dd', null, f[1])); dl.appendChild(d); });
+          a.appendChild(dl);
+        }
+        if (post.link) { var l = el('a', 'btn btn--green post-btn', post.link.label); l.href = post.link.href; a.appendChild(l); }
+      }
+      box.appendChild(a);
+    });
+  });
+})();
+
+/* ---------- Winter Clash pop-up (temporary) ----------
+   Shows once per visit on every page except the Winter Clash page itself and the
+   booking page, and switches itself off for good after the tournament
+   (end of Sunday, Jan 31, 2027, Toronto time). To remove it sooner, delete this block. */
+(function () {
+  var ENDS = Date.UTC(2027, 1, 1, 5, 0, 0); // Feb 1, 2027 00:00 in Toronto
+  if (Date.now() >= ENDS) return;
+  var path = location.pathname;
+  if (/winterclash|signup/.test(path)) return;
+  try { if (sessionStorage.getItem('wc-popup-seen')) return; } catch (e) {}
+  var box = document.createElement('div');
+  box.className = 'wc-pop';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-labelledby', 'wc-pop-title');
+  box.innerHTML =
+    '<div class="wc-pop__card">' +
+      '<button class="wc-pop__x" type="button" aria-label="Close">&times;</button>' +
+      '<p class="wc-pop__eyebrow">Tournament</p>' +
+      '<h2 id="wc-pop-title">Winter Clash <em>2027</em></h2>' +
+      '<p class="wc-pop__when">January 30 and 31 &middot; BNM, Etobicoke</p>' +
+      '<p>Junior singles and doubles with a group stage, playoffs, medals and cash prizes.</p>' +
+      '<div class="wc-pop__actions">' +
+        '<a class="btn btn--gold" href="winterclash/">See the tournament</a>' +
+        '<button class="wc-pop__later" type="button">Not now</button>' +
+      '</div>' +
+    '</div>';
+  function close() {
+    box.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
+    setTimeout(function () { box.remove(); }, 300);
+    if (last && last.focus) last.focus();
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  var last = null;
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  box.querySelector('.wc-pop__x').addEventListener('click', close);
+  box.querySelector('.wc-pop__later').addEventListener('click', close);
+  setTimeout(function () {
+    try { sessionStorage.setItem('wc-popup-seen', '1'); } catch (e) {}
+    last = document.activeElement;
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add('is-open'); });
+    document.addEventListener('keydown', onKey);
+    box.querySelector('.btn').focus({ preventScroll: true });
+  }, 2500);
+})();
+
+/* ---------- "Which program fits" enquiry (signup.html) ----------
+   No server: on send, opens a text or an email to TBP with the answers
+   filled in. "Where?", level and how often show only if they trained before. */
+(function () {
+  var form = document.querySelector('[data-enquiry]');
+  if (!form) return;
+  var status = form.querySelector('[data-enquiry-status]');
+  var extra = form.querySelectorAll('[data-if-trained]');
+  function syncTrained() {
+    var yes = form.elements.trained.value === 'Yes';
+    Array.prototype.forEach.call(extra, function (el) { el.hidden = !yes; });
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="trained"]'), function (r) { r.addEventListener('change', syncTrained); });
+  syncTrained();
+  var how = 'text';
+  Array.prototype.forEach.call(form.querySelectorAll('button[type="submit"]'), function (b) {
+    b.addEventListener('click', function () { how = b.value; });
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = form.elements;
+    var v = function (name) { return (f[name] && f[name].value || '').trim(); };
+    if (!v('parent')) { status.textContent = 'Add your name so we know who to reply to.'; f.parent.focus(); return; }
+    status.textContent = '';
+    var lines = ['New player enquiry from the website', '',
+      'Parent: ' + v('parent')];
+    if (v('phone')) lines.push('Phone: ' + v('phone'));
+    if (v('player')) lines.push('Player: ' + v('player'));
+    if (v('age')) lines.push('Age: ' + v('age'));
+    if (v('location')) lines.push('Nearest location: ' + v('location'));
+    var trained = form.elements.trained.value;
+    if (trained) lines.push('Trained before: ' + trained);
+    if (trained === 'Yes') {
+      if (v('club')) lines.push('Where: ' + v('club'));
+      if (v('level')) lines.push('Highest level played: ' + v('level'));
+      if (v('often')) lines.push('How often: ' + v('often'));
+    }
+    if (v('goals')) lines.push('Goals: ' + v('goals'));
+    var body = encodeURIComponent(lines.join('\n'));
+    if (how === 'email') {
+      location.href = 'mailto:thebadmintonproject@gmail.com?subject=' + encodeURIComponent('Which program fits? ' + (v('player') || v('parent'))) + '&body=' + body;
+    } else {
+      location.href = 'sms:+18556476875?&body=' + body;
+    }
+    status.textContent = 'Your answers are ready in your ' + (how === 'email' ? 'email' : 'messages') + '. Press Send there and a coach will get back to you.';
+  });
 })();
