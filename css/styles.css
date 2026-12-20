@@ -2564,3 +2564,29 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 .prog__media { margin: clamp(2rem, 4vw, 3rem) 0 0; }
 .prog__media .ph-media, .prog__media img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; display: block; }
 .ph-media--shot span small { display: block; margin-top: 0.4rem; font-size: 0.85em; opacity: 0.75; letter-spacing: 0.12em; }
+
+/* ---------- Home: cinema layout (Dec 2026) ----------
+   The home page opens on footage alone: brand, one line, nothing to click.
+   Each panel fills the screen and the page settles on it as you scroll.
+   The only ask comes last, in the full-screen Join panel. */
+html.snap { scroll-snap-type: y proximity; }
+html.snap .hero, html.snap .panel { scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { html.snap { scroll-snap-type: none; } }
+.hero--cinema .hero-media.has-video .hero-video { opacity: 0.9; filter: saturate(0.85) brightness(0.62) contrast(1.05); }
+.hero--cinema .hero-media.has-video::after { background: linear-gradient(180deg, rgba(4, 27, 20, 0.15) 0%, rgba(4, 27, 20, 0.05) 45%, rgba(4, 27, 20, 0.75) 100%); }
+.hero--cinema .hero-court { opacity: 0.35; }
+.hero--cinema .hero-tagline { letter-spacing: 0.32em; }
+.shot-tag {
+  position: absolute; left: 1.4rem; bottom: 1.4rem; z-index: 3; margin: 0;
+  padding: 0.45rem 0.7rem; background: rgba(4, 27, 20, 0.7); border: 1px dashed rgba(201, 166, 73, 0.7);
+  font: 500 0.62rem/1.3 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold);
+}
+.panel--join {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 40%, var(--green-800), var(--green-950));
+  color: var(--ivory);
+}
+.panel--join .overline { color: var(--gold); }
+.join-title { font-size: clamp(3rem, 9vw, 6.4rem); font-weight: 500; line-height: 1; color: var(--ivory); margin: 0.6rem 0 0; }
+.join-sub { margin: 1.4rem 0 0; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
+.panel--join .btn--ghost { background: transparent; color: var(--ivory); border-color: rgba(247, 243, 234, 0.5); }

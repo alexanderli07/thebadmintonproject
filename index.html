@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="snap">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=55">
+  <link rel="stylesheet" href="css/styles.css?v=56">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -135,7 +135,7 @@
   <main id="main">
 
     <!-- ==================== HERO ==================== -->
-    <section class="hero">
+    <section class="hero hero--cinema">
       <!-- Background video: drop a muted badminton clip at assets/video/hero.mp4
            and it plays automatically. Until then, an animated shuttlecock rally
            line is drawn on the canvas below. -->
@@ -169,14 +169,10 @@
         </h1>
         <p class="hero-tagline">Real Training <span class="sep" aria-hidden="true">&middot;</span> Real Growth</p>
         <p class="hero-locations">Etobicoke &middot; Brampton &middot; Mississauga</p>
-        <!-- The two ways in. Both go to the location picker (signup.html), which
-             sends people on to that location's Feather page. -->
-        <div class="hero-actions">
-          <a class="btn btn--gold" href="signup.html?go=trial">Book a Trial</a>
-          <a class="btn btn--ghost" href="signup.html?go=buy">Buy Classes</a>
-        </div>
-        <a class="hero-more" href="#programs">See our programs</a>
+
       </div>
+      <!-- SHOT 1 tag: delete this line once hero.mp4 is the real clip of Eesan and Sank. -->
+      <p class="shot-tag">Shot 1 &middot; Eesan &amp; Sank playing doubles &middot; 10 to 30 s, landscape</p>
       <a class="scroll-cue" href="#who-we-are" aria-label="Scroll to Who We Are"><span></span></a>
       <div class="grain" aria-hidden="true"></div>
     </section>
@@ -381,6 +377,21 @@
           </div>
           <a class="card-link" href="programs.html#adult-training">Explore</a>
         </aside>
+      </div>
+    </section>
+
+    <!-- ==================== JOIN (full screen) ====================
+         The only place on the home page that asks for anything. Both buttons go
+         to the location picker, which sends people to that location's Feather. -->
+    <section class="panel panel--join" id="join">
+      <div class="container narrow">
+        <p class="overline reveal">Join the Project</p>
+        <h2 class="join-title reveal" style="--d:.1s">Step on <em>court.</em></h2>
+        <p class="join-sub reveal" style="--d:.2s">Etobicoke &middot; Brampton &middot; Mississauga</p>
+        <div class="hero-actions reveal" style="--d:.3s">
+          <a class="btn btn--gold" href="signup.html?go=trial">Book a Trial</a>
+          <a class="btn btn--ghost" href="signup.html?go=buy">Buy Classes</a>
+        </div>
       </div>
     </section>
 

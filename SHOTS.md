@@ -5,7 +5,7 @@ Drop the file into `assets/photos/` (or `assets/video/` for video) and swap the 
 
 | Shot | Where | What | Format |
 | --- | --- | --- | --- |
-| 1 | Home page, full-screen background | 10 to 30 second rally clip, no talking needed (replaces the stock Pexels clip in `assets/video/hero.mp4`) | Video, landscape |
+| 1 | Home page, full-screen opening video | Eesan and Sank playing doubles, a real rally, no talking needed (replaces the stock Pexels clip in `assets/video/hero.mp4`) | Video, 10 to 30 s, landscape |
 | 2 | Home page, coaches panel | Eesan portrait | Photo, square |
 | 3 | Home page, coaches panel | Sankeerth portrait | Photo, square |
 | 4 | Programs, Beginner & Intermediate | Kids group drill, coach feeding | Photo, landscape |
