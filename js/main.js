@@ -1077,11 +1077,42 @@
   }
   var status = document.querySelector('[data-near-status]');
   var cards = function () { return Array.prototype.slice.call(list.children); };
-  /* Postal-code areas (first three characters) mapped to the closest location.
-     Hand-made for the west GTA; anything in Toronto (M) goes to BNM. */
-  var AREA = { bnm: /^(M..|L4[HKL]|L6A)$/,
-    agility: /^(L6[PRSTVWXYZ]|L7[ACEGK]|L9W)$/,
-    mississauga: /^(L4[TVWXYZ]|L5[A-W]|L6[HJKLM]|L7[LMNPRST]|L9[ET])$/ };
+  /* Rough centre point of each postal-code area (first three characters) in
+     and around the west GTA. The lookup measures the distance from that point
+     to each location, the same way "use my current location" does. */
+  var FSA = {
+    L6P:[43.785,-79.670], L6R:[43.755,-79.745], L6S:[43.737,-79.715], L6T:[43.715,-79.705],
+    L6V:[43.700,-79.770], L6W:[43.678,-79.735], L6X:[43.675,-79.795], L6Y:[43.660,-79.745],
+    L6Z:[43.735,-79.800], L7A:[43.715,-79.840], L7C:[43.800,-79.850], L7E:[43.875,-79.735],
+    L7K:[43.880,-79.900], L9W:[43.920,-80.100], L7G:[43.650,-79.920], L7J:[43.630,-80.040],
+    L6A:[43.855,-79.510], L4H:[43.815,-79.570], L4L:[43.785,-79.590], L4K:[43.800,-79.505],
+    L4J:[43.810,-79.450], L4T:[43.705,-79.635], L4V:[43.690,-79.625], L4W:[43.640,-79.615],
+    L4X:[43.610,-79.590], L4Y:[43.600,-79.600], L4Z:[43.615,-79.660], L5A:[43.595,-79.620],
+    L5B:[43.585,-79.640], L5C:[43.560,-79.660], L5E:[43.580,-79.560], L5G:[43.555,-79.590],
+    L5H:[43.530,-79.620], L5J:[43.510,-79.635], L5K:[43.530,-79.665], L5L:[43.540,-79.700],
+    L5M:[43.570,-79.735], L5N:[43.595,-79.760], L5P:[43.680,-79.610], L5R:[43.620,-79.690],
+    L5S:[43.650,-79.690], L5T:[43.650,-79.650], L5V:[43.595,-79.700], L5W:[43.630,-79.730],
+    L6H:[43.465,-79.690], L6J:[43.455,-79.670], L6K:[43.440,-79.690], L6L:[43.420,-79.720],
+    L6M:[43.430,-79.740], L9T:[43.515,-79.880], L9E:[43.500,-79.950], L7L:[43.380,-79.750],
+    L7M:[43.380,-79.820], L7N:[43.340,-79.800], L7P:[43.360,-79.830], L7R:[43.330,-79.800],
+    L7S:[43.320,-79.800], L7T:[43.320,-79.860],
+    M9V:[43.740,-79.590], M9W:[43.710,-79.590], M9R:[43.690,-79.555], M9C:[43.645,-79.575],
+    M9B:[43.650,-79.550], M8W:[43.600,-79.540], M8V:[43.605,-79.500], M8Z:[43.630,-79.520],
+    M9A:[43.670,-79.530], M9P:[43.700,-79.530], M9M:[43.730,-79.540], M9L:[43.760,-79.550],
+    M9N:[43.705,-79.515], M6M:[43.690,-79.480], M3N:[43.760,-79.520], M3L:[43.740,-79.510],
+    M3M:[43.730,-79.500], M3J:[43.765,-79.490], M6L:[43.715,-79.490], M6N:[43.675,-79.485]
+  };
+  function km(a, b, c, d) {
+    var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
+    var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2);
+    return 12742 * Math.asin(Math.sqrt(h));
+  }
+  function nearest(lat, lng) {
+    var all = cards();
+    all.forEach(function (c) { c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng)); });
+    all.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
+    return all;
+  }
   function show(order, how) {
     var all = cards();
     all.forEach(function (c) { c.classList.remove('is-closest'); });
@@ -1103,28 +1134,17 @@
     var raw = (document.querySelector('[data-near-input]').value || '').toUpperCase();
     var m = raw.match(/[A-Z]\d[A-Z]/);
     var fsa = m ? m[0] : '';
-    var hit = null;
-    Object.keys(AREA).forEach(function (k) { if (!hit && AREA[k].test(fsa)) hit = k; });
-    if (!hit) { status.textContent = fsa ? 'We could not place ' + fsa + '. Pick the location nearest you below.' : 'Type your postal code, like L6P 2B6.'; return; }
-    var rank = { bnm: ['bnm', 'agility', 'mississauga'], agility: ['agility', 'bnm', 'mississauga'], mississauga: ['mississauga', 'bnm', 'agility'] }[hit];
-    show(rank.map(function (id) { return document.getElementById(id); }), ' (' + fsa + ')');
+    var pt = FSA[fsa] || (fsa.charAt(0) === 'M' ? [43.700, -79.420] : null);
+    if (!pt) { status.textContent = fsa ? 'We could not place ' + fsa + '. Pick the location nearest you below.' : 'Type your postal code, like L6P 2B6.'; return; }
+    show(nearest(pt[0], pt[1]), ' (' + fsa + ')');
   });
   var btn = document.querySelector('[data-near]');
   if (!btn || !('geolocation' in navigator)) return;
   btn.hidden = false;
-  function km(a, b, c, d) {
-    var r = Math.PI / 180, x = (c - a) * r, y = (d - b) * r;
-    var h = Math.sin(x / 2) * Math.sin(x / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(y / 2) * Math.sin(y / 2);
-    return 12742 * Math.asin(Math.sqrt(h));
-  }
   btn.addEventListener('click', function () {
     status.textContent = 'Finding you…';
     navigator.geolocation.getCurrentPosition(function (pos) {
-      var lat = pos.coords.latitude, lng = pos.coords.longitude;
-      var all = cards();
-      all.forEach(function (c) { c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng)); });
-      all.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
-      show(all, '');
+      show(nearest(pos.coords.latitude, pos.coords.longitude), '');
     }, function () {
       status.textContent = 'We could not get your location. Type your postal code instead.';
     }, { timeout: 10000, maximumAge: 600000 });
