@@ -2649,3 +2649,7 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .coach .coach-photo { aspect-ratio: 4 / 5; }
 .who-portrait .coach-photo { aspect-ratio: 1 / 1; }
 .person-photo .coach-photo { aspect-ratio: 4 / 5; }
+
+/* Hero clip is vertical (Eesan and Sank at Markham). Keep the players in frame
+   when a wide screen crops it. */
+.hero--cinema .hero-video { object-position: 50% 58%; }

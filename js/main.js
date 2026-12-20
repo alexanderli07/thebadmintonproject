@@ -951,7 +951,7 @@
 
   /* ==================== Sign-up: Supabase submission ==================== */
 
-  /* DORMANT since booking moved to BurnOn: no page ships [data-signup] any
+  /* DORMANT since booking moved to an outside booking app (now Feather): no page ships [data-signup] any
      more, so this whole block no-ops. Kept, along with the edge function and
      js/supabase-config.js, so putting the form back is a markup-only change. */
   var signupForm = document.querySelector('[data-signup]');
