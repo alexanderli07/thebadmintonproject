@@ -1166,7 +1166,12 @@
         a.appendChild(more);
       } else {
         (post.body || [post.summary]).forEach(function (para) { a.appendChild(el('p', null, para)); });
-        if (post.link) { var l = el('a', 'post-more', post.link.label); l.href = post.link.href; a.appendChild(l); }
+        if (post.facts) {
+          var dl = el('dl', 'post-facts');
+          post.facts.forEach(function (f) { var d = el('div'); d.appendChild(el('dt', null, f[0])); d.appendChild(el('dd', null, f[1])); dl.appendChild(d); });
+          a.appendChild(dl);
+        }
+        if (post.link) { var l = el('a', 'btn btn--green post-btn', post.link.label); l.href = post.link.href; a.appendChild(l); }
       }
       box.appendChild(a);
     });

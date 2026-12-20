@@ -2638,3 +2638,8 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .wc-pop__later { background: none; border: 0; padding: 0.6rem; color: rgba(247, 243, 234, 0.75); font: 400 0.9rem var(--font-sans); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; min-height: 44px; }
 .wc-pop__x { position: absolute; top: 0.4rem; right: 0.4rem; width: 44px; height: 44px; background: none; border: 0; color: var(--ivory); font-size: 1.6rem; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .wc-pop, .wc-pop__card { transition: none; } }
+.post-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.6rem 0; padding: 1.2rem 0; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); }
+.post-facts dt { font: 500 0.62rem/1.3 var(--font-sans); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 0.35rem; }
+.post-facts dd { margin: 0; font-size: 1rem; color: var(--green-800); font-weight: 500; }
+.post-btn { margin-top: 0.4rem; }
+@media (max-width: 560px) { .post-facts { grid-template-columns: 1fr; gap: 0.8rem; } }
