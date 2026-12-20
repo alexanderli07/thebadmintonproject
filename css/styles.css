@@ -2676,7 +2676,9 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .stat-cap { letter-spacing: 0.1em; }
 .spec-row dt, .road-learn span, .moment-card__year, .post-date, .where-no { line-height: 1.45; }
 dt, dd, .stat-cap, .overline, .btn { overflow-wrap: break-word; }
-.who-creds li { grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); }
 .who-creds__k { letter-spacing: 0.14em; }
-@media (max-width: 420px) { .who-creds li { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; } }
+@media (max-width: 860px) { .who-creds__v { white-space: normal; } }
+/* Stop anything from pushing the page sideways on phones */
+html, body { overflow-x: clip; }
 .brief__spec dt, .who-creds__k, .stat-cap { hyphens: manual; }
+.panel--programs .road-learn span { color: var(--gold); }
