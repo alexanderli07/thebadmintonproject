@@ -2685,3 +2685,5 @@ html, body { overflow-x: clip; }
 /* Phones swipe the photo carousels, so the arrow buttons no longer sit on top of the photos */
 @media (max-width: 700px) { .car-btn { display: none; } }
 .book-card .btn--quiet { padding-inline: 0.2rem; }
+/* Phone menu: solid background so the page doesn't show through behind the links */
+.mobile-menu { background: #041b14; }
