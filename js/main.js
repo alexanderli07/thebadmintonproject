@@ -1245,3 +1245,51 @@
     box.querySelector('.btn').focus({ preventScroll: true });
   }, 2500);
 })();
+
+/* ---------- "Which program fits" enquiry (signup.html) ----------
+   No server: on send, opens a text or an email to TBP with the answers
+   filled in. "Where?", level and how often show only if they trained before. */
+(function () {
+  var form = document.querySelector('[data-enquiry]');
+  if (!form) return;
+  var status = form.querySelector('[data-enquiry-status]');
+  var extra = form.querySelectorAll('[data-if-trained]');
+  function syncTrained() {
+    var yes = form.elements.trained.value === 'Yes';
+    Array.prototype.forEach.call(extra, function (el) { el.hidden = !yes; });
+  }
+  Array.prototype.forEach.call(form.querySelectorAll('input[name="trained"]'), function (r) { r.addEventListener('change', syncTrained); });
+  syncTrained();
+  var how = 'text';
+  Array.prototype.forEach.call(form.querySelectorAll('button[type="submit"]'), function (b) {
+    b.addEventListener('click', function () { how = b.value; });
+  });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = form.elements;
+    var v = function (name) { return (f[name] && f[name].value || '').trim(); };
+    if (!v('parent')) { status.textContent = 'Add your name so we know who to reply to.'; f.parent.focus(); return; }
+    status.textContent = '';
+    var lines = ['New player enquiry from the website', '',
+      'Parent: ' + v('parent')];
+    if (v('phone')) lines.push('Phone: ' + v('phone'));
+    if (v('player')) lines.push('Player: ' + v('player'));
+    if (v('age')) lines.push('Age: ' + v('age'));
+    if (v('location')) lines.push('Nearest location: ' + v('location'));
+    var trained = form.elements.trained.value;
+    if (trained) lines.push('Trained before: ' + trained);
+    if (trained === 'Yes') {
+      if (v('club')) lines.push('Where: ' + v('club'));
+      if (v('level')) lines.push('Level: ' + v('level'));
+      if (v('often')) lines.push('How often: ' + v('often'));
+    }
+    if (v('goals')) lines.push('Goals: ' + v('goals'));
+    var body = encodeURIComponent(lines.join('\n'));
+    if (how === 'email') {
+      location.href = 'mailto:thebadmintonproject@gmail.com?subject=' + encodeURIComponent('Which program fits? ' + (v('player') || v('parent'))) + '&body=' + body;
+    } else {
+      location.href = 'sms:+18556476875?&body=' + body;
+    }
+    status.textContent = 'Your answers are ready in your ' + (how === 'email' ? 'email' : 'messages') + '. Press Send there and a coach will get back to you.';
+  });
+})();

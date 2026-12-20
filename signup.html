@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=71">
+  <link rel="stylesheet" href="css/styles.css?v=72">
 </head>
 <body id="top">
 
@@ -219,23 +219,59 @@
           </li>
         </ul>
 
-        <!-- Enquiry form: HighLevel (GoHighLevel) form "TBP - Book a Trial / Contact".
-             Submissions land in the TBP Leads pipeline. Also serves as the SMS
-             opt-in for toll-free texting verification, keep the consent checkbox. -->
-        <div class="ask-form reveal" style="--d:.24s">
+        <!-- Enquiry form. No server: on send it opens a text or an email to TBP
+             with the answers filled in, and the parent presses Send. -->
+        <div class="ask-form reveal" style="--d:.24s" id="ask">
           <header class="section-head">
             <p class="overline">Not sure where to start?</p>
             <h2>Ask us which program <em>fits.</em></h2>
-            <p class="ask-form__lede">Tell us the player&rsquo;s age, level and nearest location, and a coach will text or email you back with the right program and court.</p>
+            <p class="ask-form__lede">Answer a few questions about the player and a coach will get back to you with the right program and court.</p>
           </header>
-          <iframe src="https://api.leadconnectorhq.com/widget/form/UcQVo6tQQHE4fpjUnD7g" id="inline-UcQVo6tQQHE4fpjUnD7g" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-activation-type="alwaysActivated" data-deactivation-type="neverDeactivate" data-form-name="TBP - Book a Trial / Contact" data-form-id="UcQVo6tQQHE4fpjUnD7g" title="TBP - Book a Trial / Contact" loading="lazy"></iframe>
-          <div class="ask-form__alt">
-            <p>Rather message us directly, or the form isn&rsquo;t showing?</p>
-            <div class="ask-form__btns">
-              <a class="btn btn--green" href="sms:+18556476875">Text 1-855-647-6875</a>
-              <a class="btn btn--ghost" href="mailto:thebadmintonproject@gmail.com?subject=Which%20program%20fits%3F">Email us</a>
+          <form class="enquiry" data-enquiry novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="eq-parent">Your name</label><input id="eq-parent" name="parent" type="text" autocomplete="name" required></div>
+              <div class="field"><label for="eq-phone">Phone</label><input id="eq-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <div class="field"><label for="eq-player">Player&rsquo;s name</label><input id="eq-player" name="player" type="text"></div>
+              <div class="field"><label for="eq-age">Player&rsquo;s age</label><input id="eq-age" name="age" type="number" min="3" max="99" inputmode="numeric"></div>
+              <div class="field field--full"><label for="eq-loc">Nearest location</label>
+                <select id="eq-loc" name="location">
+                  <option value="">Choose one</option>
+                  <option>BNM, Etobicoke</option>
+                  <option>Agility, Brampton</option>
+                  <option>Mississauga</option>
+                  <option>Not sure</option>
+                </select></div>
+              <fieldset class="field field--full"><legend>Has the player trained before?</legend>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="trained" value="Yes"> Yes</label>
+                  <label class="choice"><input type="radio" name="trained" value="No"> No, brand new</label>
+                </div></fieldset>
+              <div class="field field--full" data-if-trained hidden><label for="eq-club">Where? Club, school or coach</label><input id="eq-club" name="club" type="text"></div>
+              <div class="field" data-if-trained hidden><label for="eq-level">Level</label>
+                <select id="eq-level" name="level">
+                  <option value="">Choose one</option>
+                  <option>Beginner</option>
+                  <option>Intermediate</option>
+                  <option>Advanced</option>
+                  <option>Plays tournaments</option>
+                </select></div>
+              <div class="field" data-if-trained hidden><label for="eq-often">How often</label>
+                <select id="eq-often" name="often">
+                  <option value="">Choose one</option>
+                  <option>Less than once a week</option>
+                  <option>Once a week</option>
+                  <option>2 to 3 times a week</option>
+                  <option>4 or more times a week</option>
+                </select></div>
+              <div class="field field--full"><label for="eq-goals">Goals or anything else</label><textarea id="eq-goals" name="goals" rows="3" placeholder="For example: wants to start tournaments, or just for fun"></textarea></div>
             </div>
-          </div>
+            <p class="form-status" data-enquiry-status role="status"></p>
+            <div class="ask-form__btns enquiry__send">
+              <button class="btn btn--green" type="submit" value="text">Send by text</button>
+              <button class="btn btn--ghost" type="submit" value="email">Send by email</button>
+            </div>
+            <p class="form-note">This opens your messages or email with your answers filled in, so you can check them and press Send. You can also text <a href="sms:+18556476875">1-855-647-6875</a> or email <a href="mailto:thebadmintonproject@gmail.com">thebadmintonproject@gmail.com</a>.</p>
+          </form>
         </div>
       </div>
     </section>
@@ -264,7 +300,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=38"></script>
-  <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+  <script src="js/main.js?v=39"></script>
 </body>
 </html>

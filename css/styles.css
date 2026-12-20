@@ -2695,3 +2695,12 @@ html, body { overflow-x: clip; }
 .ask-form__alt p { margin: 0 0 0.9rem; font-size: 0.92rem; color: var(--ink-soft); }
 .ask-form__btns { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; }
 .ask-form__btns .btn--ghost { color: var(--green-800); border-color: var(--green-800); background: transparent; }
+/* Enquiry form (signup.html) */
+.enquiry { margin-top: 2.2rem; padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--ivory-bright); border: 1px solid var(--line-light); text-align: left; }
+.enquiry .field > label, .enquiry .field > legend { letter-spacing: 0.14em; }
+.enquiry select { font: 400 1rem/1.5 var(--font-sans); color: var(--ink); background: var(--ivory); border: 1px solid var(--line-light); padding: 0.85rem 1rem; width: 100%; appearance: auto; }
+.enquiry select:focus-visible { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.enquiry [hidden] { display: none !important; }
+.enquiry__send { margin-top: 1.6rem; }
+.enquiry .form-status { color: var(--green-800); }
+.enquiry .form-note a { color: var(--gold-ink); }
