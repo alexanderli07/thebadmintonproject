@@ -2704,3 +2704,14 @@ html, body { overflow-x: clip; }
 .enquiry__send { margin-top: 1.6rem; }
 .enquiry .form-status { color: var(--green-800); }
 .enquiry .form-note a { color: var(--gold-ink); }
+
+/* Until real photos and clips arrive, hide empty program media slots
+   (placeholder tiles). Drop an <img> or <video> in and it shows again. */
+.prog__media:not(:has(img, video)),
+.prog__rail:not(:has(img, video)) { display: none; }
+@media (min-width: 961px) {
+  .values--four { grid-template-columns: repeat(2, 1fr); column-gap: 4rem; }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .values--four { grid-template-columns: repeat(2, 1fr); }
+}
