@@ -2653,3 +2653,9 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 /* Hero clip is vertical (Eesan and Sank at Markham). Keep the players in frame
    when a wide screen crops it. */
 .hero--cinema .hero-video { object-position: 50% 58%; }
+
+/* Career moment cards (text until a photo of the moment exists) */
+.moment-card { aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; padding: clamp(1.2rem, 3vw, 1.8rem); background: radial-gradient(ellipse at 30% 20%, var(--green-800), var(--green-950)); color: var(--ivory); border: 1px solid rgba(201, 166, 73, 0.4); text-align: left; }
+.moment-card__year { margin: 0; font: 500 0.7rem/1 var(--font-sans); letter-spacing: 0.24em; color: var(--gold); }
+.moment-card__title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 500; line-height: 1.1; color: var(--ivory); }
+.moment-card__text { margin: 0; font-size: 0.88rem; line-height: 1.5; color: rgba(247, 243, 234, 0.8); }
