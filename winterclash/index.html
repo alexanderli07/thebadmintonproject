@@ -232,7 +232,7 @@ footer a{color:var(--ivory)}
       <div class="facts">
         <div><b>When</b><span>Jan 30–31, 2027</span></div>
         <div><b>Where</b><span>BNM (Badminton Near Me), Etobicoke</span></div>
-        <div><b>Entry</b><span>$115 + HST</span></div>
+        <div><b>Entry</b><span id="hero-fee">$115 early bird · $125 regular</span></div>
         <div><b>Prizes</b><span>$12,180+ in prizes</span></div>
       </div>
       <div class="cta">
@@ -431,7 +431,7 @@ footer a{color:var(--ivory)}
   </div>
 </footer>
 
-<div class="bar"><p><b>Winter Clash</b><br>Jan 30–31 · $115 + HST</p><a class="btn solid js-reg" href="#register">Register</a></div>
+<div class="bar"><p><b>Winter Clash</b><br><span id="bar-fee">Jan 30–31 · $115 early bird, $125 from Jan 10</span></p><a class="btn solid js-reg" href="#register">Register</a></div>
 
 <script>
 {
@@ -450,6 +450,16 @@ footer a{color:var(--ivory)}
   }
   document.getElementById('f1').textContent = '$' + FEES.early;
   document.getElementById('f2').textContent = '$' + FEES.regular;
+  /* Price shown up top and in the bottom bar: both prices until the early bird
+     ends (Sat, Jan 9 at 11:59pm Toronto), then just the regular price. */
+  (function () {
+    var earlyEnds = Date.UTC(2027, 0, 10, 5, 0, 0); // Jan 10, 2027 00:00 Toronto
+    var early = Date.now() < earlyEnds;
+    var hero = document.getElementById('hero-fee');
+    var bar = document.getElementById('bar-fee');
+    if (hero) hero.textContent = early ? '$' + FEES.early + ' early bird · $' + FEES.regular + ' regular' : '$' + FEES.regular + ' + HST';
+    if (bar) bar.textContent = early ? 'Jan 30–31 · $' + FEES.early + ' early bird, $' + FEES.regular + ' from Jan 10' : 'Jan 30–31 · $' + FEES.regular + ' + HST';
+  })();
   document.getElementById('feeex').firstChild.textContent = 'One entry covers singles and doubles. Registration is open until Sunday, Jan 24 at 11:59pm, or until a draw fills. Payment and the waiver are handled in the registration form.';
 
 
