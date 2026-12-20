@@ -1130,3 +1130,45 @@
     }, { timeout: 10000, maximumAge: 600000 });
   });
 })();
+
+/* ---------- Journal posts (js/posts.js) ----------
+   Fills every [data-posts] box. data-posts-limit shows only the newest few,
+   as short cards that link to the full post on journal.html. */
+(function () {
+  var posts = window.TBP_POSTS || [];
+  var boxes = document.querySelectorAll('[data-posts]');
+  if (!boxes.length) return;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function niceDate(s) {
+    var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return d.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+  boxes.forEach(function (box) {
+    var limit = parseInt(box.getAttribute('data-posts-limit'), 10);
+    var short = !!limit;
+    var list = short ? posts.slice(0, limit) : posts;
+    if (!list.length) {
+      var empty = el('p', 'posts-empty', 'The first post is on its way.');
+      box.appendChild(empty);
+      return;
+    }
+    list.forEach(function (post) {
+      var a = el('article', 'post' + (short ? ' post--card' : ''));
+      if (!short) a.id = post.id;
+      var meta = el('p', 'post-date');
+      meta.textContent = niceDate(post.date) + (post.tag ? ' \u00b7 ' + post.tag : '');
+      a.appendChild(meta);
+      a.appendChild(el(short ? 'h3' : 'h2', 'post-title', post.title));
+      if (short) {
+        a.appendChild(el('p', null, post.summary));
+        var more = el('a', 'post-more', 'Read more');
+        more.href = 'journal.html#' + post.id;
+        a.appendChild(more);
+      } else {
+        (post.body || [post.summary]).forEach(function (para) { a.appendChild(el('p', null, para)); });
+        if (post.link) { var l = el('a', 'post-more', post.link.label); l.href = post.link.href; a.appendChild(l); }
+      }
+      box.appendChild(a);
+    });
+  });
+})();
