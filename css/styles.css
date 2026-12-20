@@ -2624,3 +2624,17 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .posts-empty { text-align: center; color: var(--ink-soft); }
 .news-more { margin: 2.4rem 0 0; text-align: center; }
 .panel--news { display: flex; align-items: center; }
+
+/* Winter Clash pop-up (temporary, switches itself off after Jan 31, 2027) */
+.wc-pop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 1.2rem; background: rgba(4, 27, 20, 0.6); opacity: 0; transition: opacity 0.3s ease; }
+.wc-pop.is-open { opacity: 1; }
+.wc-pop__card { position: relative; max-width: 460px; width: 100%; padding: clamp(1.8rem, 5vw, 2.6rem); background: var(--green-950); color: var(--ivory); border: 1px solid rgba(201, 166, 73, 0.55); text-align: center; transform: translateY(12px); transition: transform 0.3s ease; }
+.wc-pop.is-open .wc-pop__card { transform: none; }
+.wc-pop__eyebrow { margin: 0 0 0.6rem; font: 500 0.66rem/1 var(--font-sans); letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); }
+.wc-pop h2 { margin: 0; font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 500; line-height: 1.05; color: var(--ivory); }
+.wc-pop__when { margin: 0.8rem 0 1rem; font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.wc-pop p { color: rgba(247, 243, 234, 0.82); }
+.wc-pop__actions { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; justify-content: center; align-items: center; margin-top: 1.6rem; }
+.wc-pop__later { background: none; border: 0; padding: 0.6rem; color: rgba(247, 243, 234, 0.75); font: 400 0.9rem var(--font-sans); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; min-height: 44px; }
+.wc-pop__x { position: absolute; top: 0.4rem; right: 0.4rem; width: 44px; height: 44px; background: none; border: 0; color: var(--ivory); font-size: 1.6rem; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .wc-pop, .wc-pop__card { transition: none; } }

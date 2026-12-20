@@ -1172,3 +1172,51 @@
     });
   });
 })();
+
+/* ---------- Winter Clash pop-up (temporary) ----------
+   Shows once per visit on every page except the Winter Clash page itself and the
+   booking page, and switches itself off for good after the tournament
+   (end of Sunday, Jan 31, 2027, Toronto time). To remove it sooner, delete this block. */
+(function () {
+  var ENDS = Date.UTC(2027, 1, 1, 5, 0, 0); // Feb 1, 2027 00:00 in Toronto
+  if (Date.now() >= ENDS) return;
+  var path = location.pathname;
+  if (/winterclash|signup/.test(path)) return;
+  try { if (sessionStorage.getItem('wc-popup-seen')) return; } catch (e) {}
+  var box = document.createElement('div');
+  box.className = 'wc-pop';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-labelledby', 'wc-pop-title');
+  box.innerHTML =
+    '<div class="wc-pop__card">' +
+      '<button class="wc-pop__x" type="button" aria-label="Close">&times;</button>' +
+      '<p class="wc-pop__eyebrow">Tournament</p>' +
+      '<h2 id="wc-pop-title">Winter Clash <em>2027</em></h2>' +
+      '<p class="wc-pop__when">January 30 and 31 &middot; BNM, Etobicoke</p>' +
+      '<p>Junior singles and doubles with a group stage, playoffs, medals and cash prizes.</p>' +
+      '<div class="wc-pop__actions">' +
+        '<a class="btn btn--gold" href="winterclash/">See the tournament</a>' +
+        '<button class="wc-pop__later" type="button">Not now</button>' +
+      '</div>' +
+    '</div>';
+  function close() {
+    box.classList.remove('is-open');
+    document.removeEventListener('keydown', onKey);
+    setTimeout(function () { box.remove(); }, 300);
+    if (last && last.focus) last.focus();
+  }
+  function onKey(e) { if (e.key === 'Escape') close(); }
+  var last = null;
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  box.querySelector('.wc-pop__x').addEventListener('click', close);
+  box.querySelector('.wc-pop__later').addEventListener('click', close);
+  setTimeout(function () {
+    try { sessionStorage.setItem('wc-popup-seen', '1'); } catch (e) {}
+    last = document.activeElement;
+    document.body.appendChild(box);
+    requestAnimationFrame(function () { box.classList.add('is-open'); });
+    document.addEventListener('keydown', onKey);
+    box.querySelector('.btn').focus({ preventScroll: true });
+  }, 2500);
+})();
