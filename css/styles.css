@@ -2590,3 +2590,20 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .join-title { font-size: clamp(3rem, 9vw, 6.4rem); font-weight: 500; line-height: 1; color: var(--ivory); margin: 0.6rem 0 0; }
 .join-sub { margin: 1.4rem 0 0; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
 .panel--join .btn--ghost { background: transparent; color: var(--ivory); border-color: rgba(247, 243, 234, 0.5); }
+
+/* Home tells the story, programs.html sells: no booking buttons on the home page
+   body. Where we play panel, then the program roadmap with what each teaches. */
+.road-learn { margin: 0.9rem 0 1rem; font-size: 0.9rem; line-height: 1.55; }
+.road-learn span { display: block; margin-bottom: 0.25rem; font: 500 0.62rem/1 var(--font-sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-ink); }
+.panel--where {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center; text-align: center;
+  background: radial-gradient(ellipse at 50% 35%, var(--green-800), var(--green-950)); color: var(--ivory);
+}
+.panel--where .overline { color: var(--gold); }
+.where-title { font-size: clamp(3rem, 9vw, 6.4rem); font-weight: 500; line-height: 1; color: var(--ivory); margin: 0.6rem 0 0; }
+.where-list { list-style: none; padding: 0; margin: clamp(2.6rem, 6vw, 4.5rem) auto 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; max-width: 980px; }
+.where-list li { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; border-top: 1px solid rgba(201, 166, 73, 0.4); padding-top: 1.4rem; }
+.where-no { font: 500 0.66rem/1 var(--font-sans); letter-spacing: 0.26em; color: var(--gold); }
+.where-list strong { font-family: var(--font-serif, inherit); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; }
+.where-list small { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
+@media (max-width: 720px) { .where-list { grid-template-columns: 1fr; } }
