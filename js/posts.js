@@ -11,7 +11,7 @@ window.TBP_POSTS = [
     summary: "Our junior tournament is back at BNM in Etobicoke, with a group stage, playoffs, medals and cash prizes.",
     body: [
       "Winter Clash runs on Saturday, January 30 and Sunday, January 31, 2027 at BNM, 1783 Albion Rd in Etobicoke.",
-      "Every player gets a group stage before the playoffs, so nobody travels in for one match. One entry covers singles and doubles, and doubles is optional.",
+      "Every player gets a group stage before the playoffs, so nobody travels in for one match. One entry covers singles and doubles.",
       "Registration is open until Sunday, January 24 at 11:59 PM, or until a draw fills."
     ],
     link: { href: "winterclash/", label: "Winter Clash details and registration" }
