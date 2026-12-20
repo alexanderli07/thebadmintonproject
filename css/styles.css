@@ -2607,3 +2607,7 @@ html.snap .hero, html.snap .panel { scroll-snap-align: start; }
 .where-list strong { font-family: var(--font-serif, inherit); font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 500; }
 .where-list small { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247, 243, 234, 0.6); }
 @media (max-width: 720px) { .where-list { grid-template-columns: 1fr; } }
+.near-form { display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center; margin: 1.8rem auto 0; max-width: 560px; }
+.near-form input { flex: 1 1 220px; padding: 0.9rem 1rem; font: 400 1rem var(--font-sans); border: 1px solid var(--line-light); background: var(--ivory-bright); color: var(--ink); }
+.near-form input:focus { outline: 2px solid var(--gold-ink); outline-offset: 2px; }
+.near-geo { margin-top: 0.8rem; background: none; border: 0; padding: 0; font: 400 0.85rem var(--font-sans); color: var(--gold-ink); text-decoration: underline; text-underline-offset: 0.3em; cursor: pointer; }

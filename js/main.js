@@ -1075,8 +1075,41 @@
     if (lede) lede.textContent = 'Which location suits you? Pick the closest one.';
     list.querySelectorAll('[data-go="' + go + '"]').forEach(function (a) { a.classList.add('is-primary'); });
   }
-  var btn = document.querySelector('[data-near]');
   var status = document.querySelector('[data-near-status]');
+  var cards = function () { return Array.prototype.slice.call(list.children); };
+  /* Postal-code areas (first three characters) mapped to the closest location.
+     Hand-made for the west GTA; anything in Toronto (M) goes to BNM. */
+  var AREA = { bnm: /^(M..|L4[HKL]|L6A)$/,
+    agility: /^(L6[PRSTVWXYZ]|L7[ACEGK]|L9W)$/,
+    mississauga: /^(L4[TVWXYZ]|L5[A-W]|L6[HJKLM]|L7[LMNPRST]|L9[ET])$/ };
+  function show(order, how) {
+    var all = cards();
+    all.forEach(function (c) { c.classList.remove('is-closest'); });
+    order.forEach(function (c) { list.appendChild(c); });
+    var first = order[0];
+    first.classList.add('is-closest');
+    var name = first.querySelector('h3').textContent;
+    var msg = name + ' is closest to you' + how + '.';
+    if (!first.dataset.online) {
+      var next = order.filter(function (c) { return c.dataset.online; })[0];
+      msg += ' Online booking there opens soon, so text us, or book now at ' + next.querySelector('h3').textContent + '.';
+    }
+    status.textContent = msg;
+    first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  var form = document.querySelector('[data-near-form]');
+  if (form) form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var raw = (document.querySelector('[data-near-input]').value || '').toUpperCase();
+    var m = raw.match(/[A-Z]\d[A-Z]/);
+    var fsa = m ? m[0] : '';
+    var hit = null;
+    Object.keys(AREA).forEach(function (k) { if (!hit && AREA[k].test(fsa)) hit = k; });
+    if (!hit) { status.textContent = fsa ? 'We could not place ' + fsa + '. Pick the location nearest you below.' : 'Type your postal code, like L6P 2B6.'; return; }
+    var rank = { bnm: ['bnm', 'agility', 'mississauga'], agility: ['agility', 'bnm', 'mississauga'], mississauga: ['mississauga', 'bnm', 'agility'] }[hit];
+    show(rank.map(function (id) { return document.getElementById(id); }), ' (' + fsa + ')');
+  });
+  var btn = document.querySelector('[data-near]');
   if (!btn || !('geolocation' in navigator)) return;
   btn.hidden = false;
   function km(a, b, c, d) {
@@ -1088,17 +1121,12 @@
     status.textContent = 'Finding you…';
     navigator.geolocation.getCurrentPosition(function (pos) {
       var lat = pos.coords.latitude, lng = pos.coords.longitude;
-      var cards = Array.prototype.slice.call(list.children);
-      cards.forEach(function (c) {
-        c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng));
-        c.classList.remove('is-closest');
-      });
-      cards.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
-      cards.forEach(function (c) { list.appendChild(c); });
-      cards[0].classList.add('is-closest');
-      status.textContent = cards[0].querySelector('h3').textContent + ' is closest to you.';
+      var all = cards();
+      all.forEach(function (c) { c.dataset.km = km(lat, lng, parseFloat(c.dataset.lat), parseFloat(c.dataset.lng)); });
+      all.sort(function (a, b) { return a.dataset.km - b.dataset.km; });
+      show(all, '');
     }, function () {
-      status.textContent = 'We could not get your location. Pick the one nearest you below.';
+      status.textContent = 'We could not get your location. Type your postal code instead.';
     }, { timeout: 10000, maximumAge: 600000 });
   });
 })();

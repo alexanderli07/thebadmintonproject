@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=58">
+  <link rel="stylesheet" href="css/styles.css?v=59">
 </head>
 <body id="top">
 
@@ -161,12 +161,20 @@
           <p class="overline">Locations</p>
           <h2>Where will you <em>play?</em></h2>
           <p class="section-intro">Three locations across the west GTA. Choose one and you will go straight to its page, where you can book a 60-minute trial class or buy a membership.</p>
-          <button class="btn btn--green near-btn" type="button" data-near hidden>Find my closest location</button>
+          <!-- Closest location: worked out on the visitor's device from the first three
+               characters of their postal code (or their browser location if they choose).
+               Nothing they type is sent anywhere. -->
+          <form class="near-form" data-near-form novalidate>
+            <label class="sr-only" for="near-postal">Your postal code</label>
+            <input id="near-postal" name="postal" type="text" inputmode="text" autocomplete="postal-code" placeholder="Your postal code, e.g. L6P 2B6" maxlength="40" data-near-input>
+            <button class="btn btn--green" type="submit">Find my closest location</button>
+          </form>
+          <button class="near-geo" type="button" data-near hidden>or use my current location</button>
           <p class="near-status" data-near-status aria-live="polite"></p>
         </header>
 
         <ul class="book-choice book-choice--three" data-venues>
-          <li class="book-card reveal" id="bnm" data-lat="43.7426" data-lng="-79.5868">
+          <li class="book-card reveal" id="bnm" data-online="1" data-lat="43.7426" data-lng="-79.5868">
             <p class="book-card__eyebrow">Etobicoke</p>
             <h3>BNM Badminton</h3>
             <p class="book-card__addr">1783 Albion Rd.</p>
@@ -248,7 +256,7 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=33"></script>
+  <script src="js/main.js?v=34"></script>
   <script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
 </body>
 </html>
