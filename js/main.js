@@ -1280,7 +1280,7 @@
     if (trained) lines.push('Trained before: ' + trained);
     if (trained === 'Yes') {
       if (v('club')) lines.push('Where: ' + v('club'));
-      if (v('level')) lines.push('Level: ' + v('level'));
+      if (v('level')) lines.push('Highest level played: ' + v('level'));
       if (v('often')) lines.push('How often: ' + v('often'));
     }
     if (v('goals')) lines.push('Goals: ' + v('goals'));

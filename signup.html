@@ -247,13 +247,15 @@
                   <label class="choice"><input type="radio" name="trained" value="No"> No, brand new</label>
                 </div></fieldset>
               <div class="field field--full" data-if-trained hidden><label for="eq-club">Where? Club, school or coach</label><input id="eq-club" name="club" type="text"></div>
-              <div class="field" data-if-trained hidden><label for="eq-level">Level</label>
+              <div class="field" data-if-trained hidden><label for="eq-level">Highest level played</label>
                 <select id="eq-level" name="level">
                   <option value="">Choose one</option>
-                  <option>Beginner</option>
-                  <option>Intermediate</option>
-                  <option>Advanced</option>
-                  <option>Plays tournaments</option>
+                  <option>Club or school only, no tournaments</option>
+                  <option>Provincial C tournaments</option>
+                  <option>Provincial B tournaments</option>
+                  <option>Provincial A tournaments</option>
+                  <option>Nationals</option>
+                  <option>International</option>
                 </select></div>
               <div class="field" data-if-trained hidden><label for="eq-often">How often</label>
                 <select id="eq-often" name="often">
@@ -300,6 +302,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js?v=39"></script>
+  <script src="js/main.js?v=40"></script>
 </body>
 </html>
