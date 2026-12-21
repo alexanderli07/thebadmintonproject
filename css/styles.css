@@ -2715,3 +2715,8 @@ html, body { overflow-x: clip; }
 @media (min-width: 701px) and (max-width: 960px) {
   .values--four { grid-template-columns: repeat(2, 1fr); }
 }
+/* Program clips: muted loops, like the home video. Vertical phone clips
+   sit in a narrower 4:5 frame instead of a wide crop. */
+.prog__media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.prog__media--portrait { max-width: 26rem; }
+.prog__media--portrait video { aspect-ratio: 4 / 5; object-position: 50% 70%; }
