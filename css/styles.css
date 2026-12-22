@@ -2721,3 +2721,10 @@ html, body { overflow-x: clip; }
 .prog__media--portrait { max-width: 26rem; }
 .prog__media--portrait video { aspect-ratio: 4 / 5; object-position: 50% 70%; }
 .moment video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 70%; }
+/* Two clips side by side (Intermediate) */
+.prog__media--pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.8rem, 2vw, 1.4rem); max-width: 46rem; }
+.prog__media--pair video { aspect-ratio: 4 / 5; object-position: 50% 72%; }
+/* Home pathway with five junior steps */
+@media (min-width: 821px) {
+  .roadmap.roadmap--five:not(.roadmap--stack) { grid-template-columns: repeat(5, minmax(0, 1fr)); --road-gap: clamp(0.9rem, 1.6vw, 1.8rem); }
+}
