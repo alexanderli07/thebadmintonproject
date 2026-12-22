@@ -2720,3 +2720,4 @@ html, body { overflow-x: clip; }
 .prog__media video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .prog__media--portrait { max-width: 26rem; }
 .prog__media--portrait video { aspect-ratio: 4 / 5; object-position: 50% 70%; }
+.moment video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 70%; }
